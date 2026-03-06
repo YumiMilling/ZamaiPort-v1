@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Submit a question or idea to ZambiAI. What should we research next?">
+  
+  <title>Submit a Question — ZambiAI</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Theme Script (load early to prevent flash) -->
+  <script src="js/theme.js"></script>
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <img 
+          src="assets/logo-header.png" 
+          srcset="assets/logo-header.png 1x, assets/logo-header-2x.png 2x"
+          alt="ZambiAI" 
+          class="logo-img"
+          width="60" 
+          height="60"
+        >
+        <span class="logo-text">Zambi<span class="logo-ai">AI</span></span>
+      </a>
+      
+      <nav class="nav">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="briefs.html">Research</a></li>
+          <li><a href="submit.html" class="active">Submit</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="members.html">Members</a></li>
+        </ul>
+        
+        <button 
+          class="theme-toggle" 
+          onclick="toggleTheme()" 
+          aria-label="Toggle dark mode"
+          title="Toggle dark mode"
+        >
+          <!-- Sun icon (shown in dark mode) -->
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        
+        <button class="nav-toggle" onclick="document.getElementById('nav-links').classList.toggle('active')" aria-label="Toggle navigation">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <h1 class="page-title">Submit a Question</h1>
+        <p class="page-subtitle">Got an idea worth exploring? A question that keeps you up at night? Drop it here.</p>
+      </div>
+    </section>
+
+    <!-- Submit Form Section -->
+    <section class="submit-section">
+      <div class="container">
+        <div class="submit-wrapper">
+          <!-- Form -->
+          <form 
+            id="submit-form" 
+            class="submit-form"
+            name="zambiai-submissions"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            novalidate
+          >
+            <!-- Honeypot field to prevent spam (hidden from users) -->
+            <p style="display:none;">
+              <label>Don't fill this out: <input name="bot-field" /></label>
+            </p>
+            
+            <!-- Question Field -->
+            <div class="form-group">
+              <label for="question" class="form-label">
+                Your Question or Idea
+                <span class="required" aria-hidden="true">*</span>
+              </label>
+              <textarea 
+                id="question" 
+                name="question" 
+                class="form-input form-textarea"
+                rows="4"
+                placeholder="e.g., Can Zambia become a regional hub for drone agriculture?"
+                required
+                aria-required="true"
+                aria-describedby="question-hint"
+              ></textarea>
+              <span id="question-hint" class="form-hint">Be specific. The clearer your question, the better our research.</span>
+              <span class="form-error" id="question-error" role="alert" aria-live="polite"></span>
+            </div>
+
+            <!-- Why It Matters Field -->
+            <div class="form-group">
+              <label for="why-matters" class="form-label">
+                Why It Matters
+                <span class="required" aria-hidden="true">*</span>
+              </label>
+              <textarea 
+                id="why-matters" 
+                name="why_matters" 
+                class="form-input form-textarea"
+                rows="3"
+                placeholder="e.g., Farmers in Southern Province struggle with crop monitoring..."
+                required
+                aria-required="true"
+                aria-describedby="why-hint"
+              ></textarea>
+              <span id="why-hint" class="form-hint">Help us understand the impact. Who benefits? What problem does this solve?</span>
+              <span class="form-error" id="why-error" role="alert" aria-live="polite"></span>
+            </div>
+
+            <!-- Category Dropdown -->
+            <div class="form-group">
+              <label for="category" class="form-label">Category</label>
+              <select id="category" name="category" class="form-input form-select">
+                <option value="" selected>Select a category...</option>
+                <option value="research">Research / Deep Dive</option>
+                <option value="feasibility">Feasibility Study</option>
+                <option value="business">Business Plan / Strategy</option>
+                <option value="policy">Policy Analysis</option>
+                <option value="other">Other / Not Sure</option>
+              </select>
+              <span class="form-hint">Optional. Helps us route your question to the right approach.</span>
+            </div>
+
+            <!-- Name Field (Optional) -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name" class="form-label">Your Name</label>
+                <input 
+                  type="text" 
+                  id="name" 
+                  name="name" 
+                  class="form-input"
+                  placeholder="Jane Mwanza"
+                  autocomplete="name"
+                >
+                <span class="form-hint">Optional. Stay anonymous if you prefer.</span>
+              </div>
+
+              <!-- Email Field (Optional) -->
+              <div class="form-group">
+                <label for="email" class="form-label">Your Email</label>
+                <input 
+                  type="email" 
+                  id="email" 
+                  name="email" 
+                  class="form-input"
+                  placeholder="jane@example.com"
+                  autocomplete="email"
+                  aria-describedby="email-hint"
+                >
+                <span id="email-hint" class="form-hint">Optional. We'll notify you when we publish.</span>
+                <span class="form-error" id="email-error" role="alert" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+                Submit Question
+              </button>
+            </div>
+          </form>
+
+          <!-- Info Sidebar -->
+          <aside class="submit-info">
+            <div class="info-card">
+              <h3>How We Prioritize</h3>
+              <ul class="priority-list">
+                <li>
+                  <span class="priority-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="9" cy="7" r="4"></circle>
+                      <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                  </span>
+                  <span><strong>Impact:</strong> How many people does this affect?</span>
+                </li>
+                <li>
+                  <span class="priority-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                    </svg>
+                  </span>
+                  <span><strong>Clarity:</strong> Is the question specific and answerable?</span>
+                </li>
+                <li>
+                  <span class="priority-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                  </span>
+                  <span><strong>Timeliness:</strong> Is this relevant right now?</span>
+                </li>
+                <li>
+                  <span class="priority-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                  </span>
+                  <span><strong>Novelty:</strong> Has this been researched before?</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="info-note">
+              <p>We can't answer every question, but we read all of them. The best ones become full Research Briefs that everyone can use.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand">ZambiAI — AI Future Lab</div>
+      <div class="footer-tagline">Built in Zambia</div>
+      <div class="footer-links">
+        <a href="mailto:hello@zambiai.org">Contact</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Form Validation Script -->
+  <script>
+    (function() {
+      const form = document.getElementById('submit-form');
+      
+      // Validation functions
+      function showError(input, message) {
+        const errorEl = document.getElementById(input.id + '-error');
+        if (errorEl) {
+          errorEl.textContent = message;
+          input.classList.add('form-input-error');
+        }
+      }
+      
+      function clearError(input) {
+        const errorEl = document.getElementById(input.id + '-error');
+        if (errorEl) {
+          errorEl.textContent = '';
+          input.classList.remove('form-input-error');
+        }
+      }
+      
+      function validateEmail(email) {
+        if (!email) return true; // Optional field
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+      }
+      
+      // Real-time validation
+      form.querySelectorAll('.form-input').forEach(input => {
+        input.addEventListener('blur', function() {
+          if (this.required && !this.value.trim()) {
+            showError(this, 'This field is required');
+          } else if (this.type === 'email' && this.value && !validateEmail(this.value)) {
+            showError(this, 'Please enter a valid email address');
+          } else {
+            clearError(this);
+          }
+        });
+        
+        input.addEventListener('input', function() {
+          clearError(this);
+        });
+      });
+      
+      // Form submission
+      form.addEventListener('submit', function(e) {
+        let hasErrors = false;
+        
+        // Validate required fields
+        const question = document.getElementById('question');
+        const whyMatters = document.getElementById('why-matters');
+        const email = document.getElementById('email');
+        
+        if (!question.value.trim()) {
+          showError(question, 'Please enter your question or idea');
+          hasErrors = true;
+        }
+        
+        if (!whyMatters.value.trim()) {
+          showError(whyMatters, 'Please explain why this matters');
+          hasErrors = true;
+        }
+        
+        if (email.value && !validateEmail(email.value)) {
+          showError(email, 'Please enter a valid email address');
+          hasErrors = true;
+        }
+        
+        if (hasErrors) {
+          e.preventDefault();
+          // Focus first error
+          const firstError = form.querySelector('.form-input-error');
+          if (firstError) firstError.focus();
+        }
+        // If no errors, form submits to Formspree
+      });
+    })();
+  </script>
+</body>
+</html>

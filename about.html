@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About ZambiAI — A community-driven AI research lab empowering Zambian visionaries with actionable insights.">
+  
+  <title>About — ZambiAI</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Theme Script (load early to prevent flash) -->
+  <script src="js/theme.js"></script>
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <img 
+          src="assets/logo-header.png" 
+          srcset="assets/logo-header.png 1x, assets/logo-header-2x.png 2x"
+          alt="ZambiAI" 
+          class="logo-img"
+          width="60" 
+          height="60"
+        >
+        <span class="logo-text">Zambi<span class="logo-ai">AI</span></span>
+      </a>
+      
+      <nav class="nav">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="briefs.html">Research</a></li>
+          <li><a href="submit.html">Submit</a></li>
+          <li><a href="about.html" class="active">About</a></li>
+          <li><a href="members.html">Members</a></li>
+        </ul>
+        
+        <button 
+          class="theme-toggle" 
+          onclick="toggleTheme()" 
+          aria-label="Toggle dark mode"
+          title="Toggle dark mode"
+        >
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        
+        <button class="nav-toggle" onclick="document.getElementById('nav-links').classList.toggle('active')" aria-label="Toggle navigation">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <h1 class="page-title">About ZambiAI</h1>
+        <p class="page-subtitle">Where curiosity meets capability</p>
+      </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="about-section">
+      <div class="container">
+        <div class="about-content">
+          <div class="about-mission">
+            <span class="section-label">Our Mission</span>
+            <h2>AI-powered research for the people who'll build Zambia's future</h2>
+            <p>ZambiAI is a community-driven, non-profit research initiative. We use artificial intelligence to answer the hard questions — the ones that keep entrepreneurs, policymakers, and dreamers up at night.</p>
+            <p>We believe that access to quality research shouldn't depend on your budget, your connections, or where you went to school. Good ideas deserve good answers, period.</p>
+          </div>
+
+          <div class="about-vision">
+            <div class="vision-card">
+              <div class="vision-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </div>
+              <h3>The Vision</h3>
+              <p>A Zambia where every visionary — from the student in Mongu to the startup founder in Lusaka — has AI working on their side. Where research isn't a luxury, it's a right.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+      <div class="container">
+        <span class="section-label">What We Stand For</span>
+        <div class="values-grid">
+          <div class="value-item">
+            <div class="value-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                <line x1="6" y1="1" x2="6" y2="4"></line>
+                <line x1="10" y1="1" x2="10" y2="4"></line>
+                <line x1="14" y1="1" x2="14" y2="4"></line>
+              </svg>
+            </div>
+            <h4>Open Access</h4>
+            <p>Every research brief is free. No paywalls, no gatekeeping.</p>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h4>Community First</h4>
+            <p>You decide what gets researched. Your questions shape our agenda.</p>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+            </div>
+            <h4>Zambia Focus</h4>
+            <p>Built here. For here. Insights grounded in local context.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Founder Section -->
+    <section class="founder-section">
+      <div class="container">
+        <span class="section-label">Who's Behind This</span>
+        <div class="founder-card">
+          <div class="founder-avatar">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </div>
+          <div class="founder-info">
+            <h3>The Founder</h3>
+            <p class="founder-role">Creator & Chief Questioner</p>
+            <p class="founder-bio">ZambiAI started as a simple experiment: what happens when you combine Zambian curiosity with AI capability? Turns out, magic happens. This project is run by a small team (okay, one person with big ambitions) who believes that Zambia's best ideas just need better tools.</p>
+            <p class="founder-note">Want to know more? Reach out at <a href="mailto:hello@zambiai.org">hello@zambiai.org</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="about-cta">
+      <div class="container">
+        <div class="cta-card">
+          <h2>Got a Question Worth Answering?</h2>
+          <p>We're always looking for the next big question. The kind that could change how Zambia works, builds, or grows.</p>
+          <a href="submit.html" class="btn btn-primary btn-lg">Submit Your Question</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand">ZambiAI — AI Future Lab</div>
+      <div class="footer-tagline">Built in Zambia</div>
+      <div class="footer-links">
+        <a href="mailto:hello@zambiai.org">Contact</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

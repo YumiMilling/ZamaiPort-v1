@@ -1,0 +1,13 @@
+=====================================
+   ZAMBIAI - DEPLOY IN 2 MINUTES
+=====================================
+
+FASTEST WAY TO GO LIVE:
+
+1. Go to: https://app.netlify.com/drop
+
+2. Drag your "zambiai" folder onto the page
+
+3. Done! Your site is live.
+
+=====================================

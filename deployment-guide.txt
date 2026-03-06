@@ -1,0 +1,223 @@
+================================================================================
+                    ZAMBIAI WEBSITE - FREE HOSTING GUIDE
+                    For Absolute Beginners (No Coding Required!)
+================================================================================
+
+Congratulations! Your ZambiAI website is complete and ready to go live.
+This guide will walk you through FREE hosting options step-by-step.
+
+
+================================================================================
+OPTION 1: NETLIFY (RECOMMENDED - Easiest for Beginners)
+================================================================================
+
+WHY NETLIFY?
+- 100% FREE for static sites
+- No credit card required
+- Drag-and-drop deployment (no coding!)
+- Free HTTPS security certificate
+- Your site gets a URL like: zambiai.netlify.app
+
+STEP-BY-STEP:
+
+1. DOWNLOAD YOUR WEBSITE FILES
+   - You need the "zambiai" folder with all its contents
+   - This includes: index.html, briefs.html, brief-001.html, submit.html,
+     about.html, members.html, plus the css/, js/, and assets/ folders
+
+2. GO TO NETLIFY
+   - Open your web browser
+   - Go to: https://www.netlify.com
+   - Click "Sign up" (top right)
+
+3. CREATE A FREE ACCOUNT
+   - Choose "Sign up with email" (easiest)
+   - Enter your email and create a password
+   - Check your email and click the verification link
+
+4. DEPLOY YOUR SITE (The Magic Part!)
+   - After logging in, you'll see your Netlify dashboard
+   - Look for a box that says "Want to deploy a new site without
+     connecting to Git? Drag and drop your site folder here"
+   - Simply DRAG the entire "zambiai" folder from your computer
+     and DROP it onto that area
+   - Wait 30 seconds... and DONE!
+
+5. YOUR SITE IS LIVE!
+   - Netlify gives you a random URL like: happy-panda-abc123.netlify.app
+   - Click it to see your live website!
+
+6. CUSTOMIZE YOUR URL (Optional)
+   - Click "Site settings" > "Change site name"
+   - Change it to something like: zambiai.netlify.app
+   - (If that name is taken, try: zambiai-zambia or zambiai-lab)
+
+
+================================================================================
+OPTION 2: GITHUB PAGES (Free, but requires GitHub account)
+================================================================================
+
+WHY GITHUB PAGES?
+- 100% FREE
+- Professional look (great for tech projects)
+- URL like: yourusername.github.io/zambiai
+
+STEP-BY-STEP:
+
+1. CREATE A GITHUB ACCOUNT
+   - Go to: https://github.com
+   - Click "Sign up" and follow the steps
+
+2. CREATE A NEW REPOSITORY
+   - Click the "+" button (top right) > "New repository"
+   - Name it: zambiai
+   - Make it "Public"
+   - Click "Create repository"
+
+3. UPLOAD YOUR FILES
+   - On the repository page, click "uploading an existing file"
+   - Drag ALL the files from your zambiai folder
+   - Click "Commit changes"
+
+4. ENABLE GITHUB PAGES
+   - Go to "Settings" tab
+   - Scroll down to "Pages" in the left sidebar
+   - Under "Source", select "main" branch
+   - Click "Save"
+   - Wait 2-3 minutes
+
+5. YOUR SITE IS LIVE!
+   - Visit: https://yourusername.github.io/zambiai
+
+
+================================================================================
+OPTION 3: CLOUDFLARE PAGES (Free, Fast, Professional)
+================================================================================
+
+WHY CLOUDFLARE PAGES?
+- 100% FREE
+- Very fast (global CDN)
+- URL like: zambiai.pages.dev
+
+STEP-BY-STEP:
+
+1. GO TO CLOUDFLARE PAGES
+   - Visit: https://pages.cloudflare.com
+   - Click "Sign up" and create a free account
+
+2. CREATE A NEW PROJECT
+   - Click "Create a project"
+   - Choose "Direct Upload" (no Git required)
+   - Name your project: zambiai
+
+3. UPLOAD YOUR FILES
+   - Drag and drop your entire zambiai folder
+   - Click "Deploy site"
+
+4. DONE!
+   - Your site is live at: zambiai.pages.dev
+
+
+================================================================================
+COMPARING YOUR OPTIONS
+================================================================================
+
+                    Netlify         GitHub Pages    Cloudflare
+                    -------         ------------    ----------
+Ease of Use         Easiest         Medium          Easy
+Setup Time          2 minutes       5-10 minutes    3 minutes
+Technical Skill     None needed     Basic           Basic
+Free?               Yes             Yes             Yes
+Custom Domain       Yes             Yes             Yes
+
+
+================================================================================
+ADDING A CUSTOM DOMAIN (OPTIONAL - COSTS MONEY)
+================================================================================
+
+Want a professional URL like "zambiai.co.zm" or "zambiai.org"?
+
+1. BUY A DOMAIN
+   - Go to Namecheap.com or GoDaddy.com
+   - Search for your desired domain
+   - Cost: $10-15/year for .com, .org
+   - Cost: .co.zm domains - contact ZICTA or local registrars
+
+2. CONNECT IT TO YOUR HOST
+   - Each hosting platform (Netlify, GitHub Pages, Cloudflare)
+     has instructions for connecting custom domains
+   - Usually involves changing "DNS settings" at your domain registrar
+   - The hosting platform will guide you through this
+
+
+================================================================================
+TROUBLESHOOTING COMMON ISSUES
+================================================================================
+
+PROBLEM: "My site looks broken / no styling"
+SOLUTION: Make sure your folder structure is correct:
+  zambiai/
+  ├── index.html
+  ├── briefs.html
+  ├── brief-001.html
+  ├── submit.html
+  ├── about.html
+  ├── members.html
+  ├── css/
+  │   └── styles.css
+  ├── js/
+  │   └── theme.js
+  └── assets/
+      └── (logo images)
+
+PROBLEM: "I see a 404 error"
+SOLUTION: Make sure you have an index.html file in the root folder
+
+PROBLEM: "My images don't show"
+SOLUTION: Make sure the assets/ folder was uploaded with the images inside
+
+PROBLEM: "Dark mode doesn't work"
+SOLUTION: Make sure js/theme.js was uploaded
+
+
+================================================================================
+WHAT TO DO AFTER YOUR SITE IS LIVE
+================================================================================
+
+1. TEST EVERYTHING
+   - Visit all 6 pages
+   - Test dark mode toggle
+   - Test the form submission
+   - Check on your phone (mobile view)
+
+2. SHARE YOUR SITE
+   - Send the URL to friends and colleagues
+   - Post on social media
+   - Add to your email signature
+
+3. SUBMIT TO SEARCH ENGINES (Optional)
+   - Go to: https://search.google.com/search-console
+   - Add your site to get indexed by Google
+
+4. SET UP ANALYTICS (Optional)
+   - Create a free Google Analytics account
+   - Add the tracking code to your pages
+   - See who visits your site!
+
+
+================================================================================
+NEED HELP?
+================================================================================
+
+Netlify Documentation: https://docs.netlify.com
+GitHub Pages Guide: https://docs.github.com/pages
+Cloudflare Pages Docs: https://developers.cloudflare.com/pages
+
+YouTube Search: "How to deploy website on Netlify" (many beginner tutorials)
+
+
+================================================================================
+                           YOU DID IT!
+          Your ZambiAI website is now live on the internet.
+                   Built in Choma, Zambia. 
+================================================================================
