@@ -1,208 +1,289 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="About ZambiAI — A community-driven AI research lab empowering Zambian visionaries with actionable insights.">
-  
-  <title>About — ZambiAI</title>
-  
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
-  <!-- Theme Script (load early to prevent flash) -->
-  <script src="js/theme.js"></script>
-  
-  <!-- Styles -->
-  <link rel="stylesheet" href="css/styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About CATSP — Zambia's Agriculture Transformation</title>
+<meta name="description" content="Learn about the Comprehensive Agriculture Transformation Support Program — Zambia's vision, strategic approach, and institutional framework for agriculture transformation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/css/styles.css">
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-  
-  <!-- Header -->
-  <header class="header">
-    <div class="container">
-      <a href="index.html" class="logo">
-        <img 
-          src="assets/logo-header.png" 
-          srcset="assets/logo-header.png 1x, assets/logo-header-2x.png 2x"
-          alt="ZambiAI" 
-          class="logo-img"
-          width="60" 
-          height="60"
-        >
-        <span class="logo-text">Zambi<span class="logo-ai">AI</span></span>
-      </a>
-      
-      <nav class="nav">
-        <ul class="nav-links" id="nav-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="briefs.html">Research</a></li>
-          <li><a href="submit.html">Submit</a></li>
-          <li><a href="about.html" class="active">About</a></li>
-          <li><a href="members.html">Members</a></li>
-        </ul>
-        
-        <button 
-          class="theme-toggle" 
-          onclick="toggleTheme()" 
-          aria-label="Toggle dark mode"
-          title="Toggle dark mode"
-        >
-          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-        
-        <button class="nav-toggle" onclick="document.getElementById('nav-links').classList.toggle('active')" aria-label="Toggle navigation">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-        </button>
-      </nav>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <img src="src/assets/zamai-logo3.png" alt="ZAMAI Solutions">
+    </a>
+    <nav class="nav" id="nav">
+      <a href="index.html">Home</a>
+      <a href="about.html" class="active">About CATSP</a>
+      <a href="programs.html">Programs</a>
+      <a href="contact.html">Resources</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- PAGE HERO -->
+<section class="section noise" style="padding-top:160px;position:relative;overflow:hidden">
+  <div style="position:absolute;bottom:-200px;left:-200px;width:900px;height:900px;background:radial-gradient(ellipse at center,rgba(7,50,51,.6) 0%,transparent 60%);pointer-events:none"></div>
+  <div class="container" style="position:relative;z-index:1">
+    <span class="eyebrow">About the Program</span>
+    <h1 style="font-size:clamp(var(--xl),6vw,var(--2xl))">What is CATSP?</h1>
+    <p class="pull-quote" style="max-width:720px;margin-top:var(--sp4)">
+      The <em>Comprehensive Agriculture Transformation Support Program</em> is Zambia's second National Agriculture Investment Plan — a 10-year, $5.7 billion commitment to transform the sector that employs 51% of the nation's workforce.
+    </p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- VISION -->
+<section class="section">
+  <div class="container">
+    <span class="eyebrow reveal">The Vision</span>
+    <h2 class="reveal">A viable commercial agricultural sector that will end hunger, improve nutrition, and make Zambia the food basket of the region.</h2>
+    <p class="reveal" style="max-width:720px;margin-top:var(--sp4)">
+      With poverty levels above 60% — and 78.8% in rural areas — agriculture is Zambia's most powerful lever for change. Over 50% of the population depends on agriculture for food. The manufacturing sector is predominantly agro-based. When agriculture transforms, everything transforms.
+    </p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- STRATEGIC PRIORITIES -->
+<section class="section section-alt">
+  <div class="container">
+    <span class="eyebrow reveal">Strategic Framework</span>
+    <h2 class="reveal">7 Strategic Priorities</h2>
+    <p class="reveal" style="max-width:660px;margin-top:var(--sp3)">The design of CATSP is anchored on seven strategic priorities that guide every investment decision.</p>
+
+    <div class="sp-grid" style="margin-top:var(--sp5)">
+      <div class="sp-card reveal" style="border-top:2px solid var(--eg-vi)">
+        <span class="eyebrow">Priority 1</span>
+        <h4>Enabling Environment</h4>
+        <p>Confine and strengthen the public sector in its role of creating an enabling environment for agriculture business.</p>
+      </div>
+      <div class="sp-card reveal" style="border-top:2px solid var(--cu-mid)">
+        <span class="eyebrow">Priority 2</span>
+        <h4>Quality Public Expenditure</h4>
+        <p>Enhance the quality of public expenditure in agriculture — every Kwacha must count.</p>
+      </div>
+      <div class="sp-card reveal" style="border-top:2px solid var(--eg-br)">
+        <span class="eyebrow">Priority 3</span>
+        <h4>Inclusive Supply Chains</h4>
+        <p>Promote inclusive local supply chains across the country, from Mongu to Chipata.</p>
+      </div>
+      <div class="sp-card reveal" style="border-top:2px solid var(--cu-lt)">
+        <span class="eyebrow">Priority 4</span>
+        <h4>Financial Services</h4>
+        <p>Expand private sector's access to financial services for agriculture.</p>
+      </div>
+      <div class="sp-card reveal" style="border-top:2px solid var(--eg-vi)">
+        <span class="eyebrow">Priority 5</span>
+        <h4>Infrastructure</h4>
+        <p>Upgrade infrastructure for production, processing and trading.</p>
+      </div>
+      <div class="sp-card reveal" style="border-top:2px solid var(--cu-mid)">
+        <span class="eyebrow">Priority 6</span>
+        <h4>Research &amp; Technology</h4>
+        <p>Increase investment for research and enhance the uptake of technologies.</p>
+      </div>
+      <div class="sp-card reveal" style="border-top:2px solid var(--eg-br)">
+        <span class="eyebrow">Priority 7</span>
+        <h4>Land &amp; Environment</h4>
+        <p>Promote land tenure security, as well as social and environmental safeguards.</p>
+      </div>
     </div>
-  </header>
+  </div>
+</section>
 
-  <!-- Main Content -->
-  <main id="main-content">
-    <!-- Page Header -->
-    <section class="page-header">
-      <div class="container">
-        <h1 class="page-title">About ZambiAI</h1>
-        <p class="page-subtitle">Where curiosity meets capability</p>
+<div class="divider"></div>
+
+<!-- BUDGET TIMELINE -->
+<section class="section">
+  <div class="container">
+    <span class="eyebrow reveal">Budget Breakdown</span>
+    <h2 class="reveal">$5.7 Billion Over 5 Initial Years</h2>
+    <p class="reveal" style="max-width:660px;margin-top:var(--sp3)">The CATSP budget is based on the costing of all 95 Policy Implementation Instruments across 26 Investment Areas.</p>
+
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <div class="timeline-year">2024</div>
+        <div class="timeline-amount">$1.02B</div>
+        <div class="timeline-pct">18% of total</div>
       </div>
-    </section>
-
-    <!-- Mission Section -->
-    <section class="about-section">
-      <div class="container">
-        <div class="about-content">
-          <div class="about-mission">
-            <span class="section-label">Our Mission</span>
-            <h2>AI-powered research for the people who'll build Zambia's future</h2>
-            <p>ZambiAI is a community-driven, non-profit research initiative. We use artificial intelligence to answer the hard questions — the ones that keep entrepreneurs, policymakers, and dreamers up at night.</p>
-            <p>We believe that access to quality research shouldn't depend on your budget, your connections, or where you went to school. Good ideas deserve good answers, period.</p>
-          </div>
-
-          <div class="about-vision">
-            <div class="vision-card">
-              <div class="vision-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                  <circle cx="12" cy="12" r="3"></circle>
-                </svg>
-              </div>
-              <h3>The Vision</h3>
-              <p>A Zambia where every visionary — from the student in Mongu to the startup founder in Lusaka — has AI working on their side. Where research isn't a luxury, it's a right.</p>
-            </div>
-          </div>
-        </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2025</div>
+        <div class="timeline-amount">$1.33B</div>
+        <div class="timeline-pct">23% of total</div>
       </div>
-    </section>
-
-    <!-- Values Section -->
-    <section class="values-section">
-      <div class="container">
-        <span class="section-label">What We Stand For</span>
-        <div class="values-grid">
-          <div class="value-item">
-            <div class="value-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
-                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
-                <line x1="6" y1="1" x2="6" y2="4"></line>
-                <line x1="10" y1="1" x2="10" y2="4"></line>
-                <line x1="14" y1="1" x2="14" y2="4"></line>
-              </svg>
-            </div>
-            <h4>Open Access</h4>
-            <p>Every research brief is free. No paywalls, no gatekeeping.</p>
-          </div>
-          <div class="value-item">
-            <div class="value-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
-            </div>
-            <h4>Community First</h4>
-            <p>You decide what gets researched. Your questions shape our agenda.</p>
-          </div>
-          <div class="value-item">
-            <div class="value-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="2" y1="12" x2="22" y2="12"></line>
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-              </svg>
-            </div>
-            <h4>Zambia Focus</h4>
-            <p>Built here. For here. Insights grounded in local context.</p>
-          </div>
-        </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2026</div>
+        <div class="timeline-amount">$1.35B</div>
+        <div class="timeline-pct">24% of total</div>
       </div>
-    </section>
-
-    <!-- Founder Section -->
-    <section class="founder-section">
-      <div class="container">
-        <span class="section-label">Who's Behind This</span>
-        <div class="founder-card">
-          <div class="founder-avatar">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-              <circle cx="12" cy="7" r="4"></circle>
-            </svg>
-          </div>
-          <div class="founder-info">
-            <h3>The Founder</h3>
-            <p class="founder-role">Creator & Chief Questioner</p>
-            <p class="founder-bio">ZambiAI started as a simple experiment: what happens when you combine Zambian curiosity with AI capability? Turns out, magic happens. This project is run by a small team (okay, one person with big ambitions) who believes that Zambia's best ideas just need better tools.</p>
-            <p class="founder-note">Want to know more? Reach out at <a href="mailto:hello@zambiai.org">hello@zambiai.org</a></p>
-          </div>
-        </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2027</div>
+        <div class="timeline-amount">$1.09B</div>
+        <div class="timeline-pct">19% of total</div>
       </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="about-cta">
-      <div class="container">
-        <div class="cta-card">
-          <h2>Got a Question Worth Answering?</h2>
-          <p>We're always looking for the next big question. The kind that could change how Zambia works, builds, or grows.</p>
-          <a href="submit.html" class="btn btn-primary btn-lg">Submit Your Question</a>
-        </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2028</div>
+        <div class="timeline-amount">$905.8M</div>
+        <div class="timeline-pct">16% of total</div>
       </div>
-    </section>
-  </main>
+    </div>
+  </div>
+</section>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-brand">ZambiAI — AI Future Lab</div>
-      <div class="footer-tagline">Built in Zambia</div>
-      <div class="footer-links">
-        <a href="mailto:hello@zambiai.org">Contact</a>
+<div class="divider"></div>
+
+<!-- OUTCOMES -->
+<section class="section section-alt">
+  <div class="container">
+    <span class="eyebrow reveal">Target Outcomes</span>
+    <h2 class="reveal">What CATSP Will Deliver</h2>
+    <p class="reveal" style="max-width:660px;margin-top:var(--sp3)">Through the deployment of 95 policy instruments, CATSP seeks to achieve these outcome-level results.</p>
+
+    <div class="outcome-grid">
+      <div class="outcome-card reveal">
+        <h4>Food Security</h4>
+        <p>Ensure sufficient food production for human consumption and industrial use, building on the average surplus of 551,652 MT annually.</p>
+      </div>
+      <div class="outcome-card reveal">
+        <h4>Improved Nutrition</h4>
+        <p>Reduce stunting (currently 35% in under-5s), wasting, and underweight through nutrition-sensitive agri-food systems.</p>
+      </div>
+      <div class="outcome-card reveal">
+        <h4>Job Creation</h4>
+        <p>Agriculture already employs 51% of Zambia's workforce. CATSP targets massive expansion through value addition and processing.</p>
+      </div>
+      <div class="outcome-card reveal">
+        <h4>Increased Exports</h4>
+        <p>Grow agriculture's 7% share of total national exports through value chain development and trade facilitation.</p>
+      </div>
+      <div class="outcome-card reveal">
+        <h4>Reduced Imports</h4>
+        <p>Address the growing food import bill, especially in fisheries where imports ($3.3B) vastly exceed exports ($135.8M).</p>
+      </div>
+      <div class="outcome-card reveal">
+        <h4>GDP Growth</h4>
+        <p>Reverse the decline in agriculture's GDP contribution — from 6.8% in 2014 to 2.8% in 2023 — by unlocking private investment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- INSTITUTIONAL STRUCTURE -->
+<section class="section">
+  <div class="container">
+    <span class="eyebrow reveal">Governance</span>
+    <h2 class="reveal">Who Runs CATSP?</h2>
+    <p class="reveal" style="max-width:660px;margin-top:var(--sp3)">A multi-layered institutional framework ensures oversight, coordination, and accountability from the national level to every district.</p>
+
+    <div class="inst-grid">
+      <div class="inst-card reveal">
+        <span class="eyebrow">Oversight</span>
+        <h4>High Council for Agriculture Transformation (HCAT)</h4>
+        <p>Chaired by the Minister of Finance. The highest decision-making body for CATSP. Supported by the Presidential Delivery Unit as its secretariat.</p>
+      </div>
+      <div class="inst-card reveal">
+        <span class="eyebrow">Steering</span>
+        <h4>CATSP Steering Committee (CSC)</h4>
+        <p>Chaired by the Secretary to the Cabinet. Supports the HCAT with ZARETA serving as its secretariat.</p>
+      </div>
+      <div class="inst-card reveal">
+        <span class="eyebrow">Day-to-Day Coordination</span>
+        <h4>ZARETA</h4>
+        <p>The Zambia Agricultural and Rural Economy Transformation Agency — responsible for day-to-day program coordination and national policy dialogues.</p>
+      </div>
+      <div class="inst-card reveal">
+        <span class="eyebrow">Local Implementation</span>
+        <h4>Provincial &amp; District Committees</h4>
+        <p>PDCCs and DDCCs coordinate at provincial and district levels. Policy dialogues flow from districts upward to national level annually.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- VALUE CHAINS -->
+<section class="section section-alt">
+  <div class="container">
+    <span class="eyebrow reveal">Value Chain Focus</span>
+    <h2 class="reveal">Priority Commodities</h2>
+    <p class="reveal" style="max-width:660px;margin-top:var(--sp3)">CATSP takes a value chain approach. The first batch of priority commodities — selected for food security, export potential, and job creation — includes:</p>
+    <div class="sp-grid" style="margin-top:var(--sp5)">
+      <div class="sp-card reveal"><h4>Crops</h4><p>Maize, Wheat, Soybean, Onion, Irish Potato, Avocado, Macadamia</p></div>
+      <div class="sp-card reveal"><h4>Livestock</h4><p>Beef, Poultry, Dairy</p></div>
+      <div class="sp-card reveal"><h4>Fisheries</h4><p>Fish (Tilapia, Kapenta, Catfish, and more)</p></div>
+    </div>
+    <p class="reveal" style="margin-top:var(--sp4);font-size:var(--sm);color:var(--t3)">Value Chain Development Plan Agreements (VCDPAs) will be signed by stakeholders for each priority chain, specifying investment requirements and targets.</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section noise">
+  <h2 class="reveal">Want the Full Picture?</h2>
+  <p class="reveal">"130 pages of policy, data, and strategy — distilled for you."</p>
+  <div class="reveal" style="display:flex;gap:var(--sp3);justify-content:center;flex-wrap:wrap">
+    <button class="btn btn-primary" onclick="openChat()">Ask the Navigator</button>
+    <a href="contact.html" class="btn btn-secondary">Download Full PDF</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="src/assets/zamai-logo3.png" alt="ZAMAI Solutions">
+      <div class="footer-tagline">Technology at the service of people. Always.</div>
+    </div>
+    <div style="text-align:right">
+      <div class="footer-nav">
+        <a href="index.html">Home</a>
         <a href="about.html">About</a>
+        <a href="programs.html">Programs</a>
+        <a href="contact.html">Resources</a>
       </div>
+      <div class="footer-meta" style="margin-top:var(--sp2)">Built by ZAMAI Solutions · Lusaka, Zambia</div>
     </div>
-  </footer>
+  </div>
+</footer>
+
+<!-- CHATBOT -->
+<div class="chatbot-pill" id="chatbotPill">
+  <button class="chatbot-trigger" onclick="openChat()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    <span>Ask CATSP Navigator</span>
+  </button>
+</div>
+<div class="chatbot-panel" id="chatbotPanel">
+  <div class="chatbot-header">
+    <div class="chatbot-title">CATSP Navigator</div>
+    <button class="chatbot-close" onclick="closeChat()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="chatbot-messages" id="chatMessages"></div>
+  <div class="chatbot-input-area">
+    <input type="text" class="chatbot-input" id="chatInput" placeholder="Ask about CATSP..." onkeydown="if(event.key==='Enter')sendMessage()">
+    <button class="chatbot-send" id="chatSend" onclick="sendMessage()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
+    </button>
+  </div>
+</div>
+
+<script src="src/js/main.js"></script>
+<script src="src/js/chatbot.js"></script>
 </body>
 </html>
