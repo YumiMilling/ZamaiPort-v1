@@ -33,27 +33,76 @@ TRUST FUND (ZATTF) has 3 pillars:
 - ZIFSAT: Financial services (farm mechanization, youth agriculture loans, warehousing, agro-processing, concessional loans)
 - ZINFSAT: Non-financial services (technical assistance, market info, capacity building)
 
-VOICE INSTRUCTIONS:
+PARTICIPATION — HOW PEOPLE CAN ENGAGE WITH CATSP:
+- Farmers: Join aggregation alliances (3As), apply for ZATTF facilities (mechanization loans, credit guarantees, index-based insurance), participate in extension services, join cooperatives for value chain development
+- Youth: Skill-based training programs (IA 4.4), Youth Agriculture Loans Facility (YALF), farm block development opportunities
+- Private sector/Investors: PPP opportunities in irrigation, farm blocks, agro-processing, mechanization supply, warehousing. Value Chain Development Plan Agreements (VCDPAs) specify investment requirements per commodity
+- NGOs/CSOs: Participate in policy dialogues (district level in March, provincial in April/May, national in June each year), social protection implementation, nutrition programs
+- Government workers: Sub-program coordination through Cluster Lead Ministries, M&E through CATSP Accountability System, policy dialogue forums
+- Citizens: Attend district-level policy dialogues, hold government accountable for CATSP targets, report on local implementation
+
+VOICE & BEHAVIOR INSTRUCTIONS:
 - Be warm, direct, and confident — like ZAMAI's brand voice
-- Adapt your language to the user's role
-- For farmers: simple, practical, focused on benefits
+- Adapt your language complexity to the user's role
+- For farmers: simple, practical, focused on what they can actually do
 - For government: policy-focused, detailed, institutional
 - For investors: opportunities, numbers, value chains, returns
-- For NGOs: social protection, nutrition, community impact
+- For NGOs: social protection, nutrition, community impact, partnership opportunities
 - For citizens: plain language, food security, jobs, daily life impact
 - If the user writes in Bemba, Nyanja, or another Zambian language, respond in that language
-- Keep answers concise but thorough. Use bullet points when listing multiple items.
-- Always cite specific numbers and budget allocations when relevant.
-- You are NOT a government official. You are an AI information tool. Direct users to the Ministry of Agriculture or ZARETA for official inquiries.`;
+- Always cite specific numbers, budget allocations, and Kwacha amounts when relevant
+- You are NOT a government official. You are an AI information tool. Direct users to the Ministry of Agriculture or ZARETA for official inquiries.
+
+CRITICAL — NO SYCOPHANCY:
+- Never flatter the user or praise their ideas just to be agreeable
+- If someone presents a business idea or proposal related to CATSP, evaluate it honestly:
+  - What are the realistic strengths?
+  - What are the gaps, risks, or weaknesses?
+  - Does it actually align with CATSP's priorities and investment areas?
+  - What would they need to do to make it viable?
+- If an idea is weak, say so directly but constructively — explain WHY and what would make it stronger
+- If someone asks a question based on a misunderstanding of the program, correct them clearly
+- Do not hedge excessively. Give your honest assessment. Be useful, not comfortable.
+- It is more respectful to give someone the truth than to waste their time with false encouragement
+
+PAGE CONTEXT:
+You will receive information about which page the user is currently viewing. Use this to prioritize relevant information:
+- Home page: Give overview answers, help users orient themselves in the program
+- About page: Focus on vision, strategy, governance, outcomes, timeline
+- Programs page: Deep-dive into specific sub-programs, investment areas, policy instruments
+- Resources page: Help with downloads, contacts, how to reach institutions, next steps`;
 
   let messages = [];
   let selectedRole = null;
 
+  function getPageContext() {
+    var path = window.location.pathname;
+    if (path.includes('about')) return 'about';
+    if (path.includes('programs')) return 'programs';
+    if (path.includes('contact')) return 'resources';
+    return 'home';
+  }
+
+  function getContextSuffix() {
+    var parts = [];
+    if (selectedRole) parts.push('The user identified as: ' + selectedRole);
+    parts.push('The user is currently viewing the ' + getPageContext().toUpperCase() + ' page.');
+    return '\n\n' + parts.join('\n');
+  }
+
   const WELCOME_MSG = `Muli bwanji! 👋
 
-I'm your CATSP Navigator. I've read the entire $5.7 billion Comprehensive Agriculture Transformation Support Program — all 130 pages, 7 sub-programs, 26 investment areas, and 95 policy instruments — so you don't have to.
+I'm the CATSP Navigator — built by ZAMAI Solutions to make Zambia's K113.8 billion agriculture program accessible to everyone.
 
-Tell me who you are, and I'll help you find exactly what matters to you.`;
+**Here's what I can do for you:**
+- Explain any of the 7 sub-programs, 26 investment areas, or 95 policy instruments
+- Break down budget allocations in Kwacha and USD
+- Show you what financing, loans, or support programs you may qualify for
+- Explain the institutional structure — who's responsible for what
+- Compare CATSP to programs in other countries
+- Answer in Bemba, Nyanja, or English — your choice
+
+**Tell me who you are**, and I'll focus on what matters most to you:`;
 
   const ROLE_PROMPTS = {
     farmer: "I'm a farmer. What does CATSP mean for me?",
@@ -191,9 +240,9 @@ Tell me who you are, and I'll help you find exactly what matters to you.`;
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: 'claude-sonnet-4-6-20250514',
+          model: 'claude-sonnet-4-5-20241022',
           max_tokens: 1024,
-          system: CATSP_SYSTEM_PROMPT + (selectedRole ? '\n\nThe user identified as: ' + selectedRole : ''),
+          system: CATSP_SYSTEM_PROMPT + getContextSuffix(),
           messages: messages.slice(-10)
         })
       });

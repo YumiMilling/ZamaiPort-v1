@@ -68,6 +68,36 @@
     });
   }
 
+  /* ── Chatbot Pill → Circle Morph ── */
+  var trigger = document.getElementById('chatbotTrigger');
+  if (trigger) {
+    // After 4 seconds, morph pill to compact circle
+    setTimeout(function() {
+      trigger.classList.add('compact');
+    }, 4000);
+
+    // On hover, show tooltip with encouraging message
+    var tooltip = document.createElement('div');
+    tooltip.className = 'chat-tooltip';
+    var tips = [
+      'Got a question about CATSP?',
+      'I can help you navigate this program',
+      'Ask me anything — budgets, programs, your role',
+      'Need help understanding CATSP?',
+      'Try me — I know every page of this program'
+    ];
+    tooltip.textContent = tips[Math.floor(Math.random() * tips.length)];
+    trigger.parentElement.appendChild(tooltip);
+
+    trigger.addEventListener('mouseenter', function() {
+      tooltip.textContent = tips[Math.floor(Math.random() * tips.length)];
+      tooltip.classList.add('visible');
+    });
+    trigger.addEventListener('mouseleave', function() {
+      tooltip.classList.remove('visible');
+    });
+  }
+
   /* ── Header Hide on Scroll Down, Show on Scroll Up ── */
   const header = document.querySelector('.header');
   let lastScroll = 0;
