@@ -119,11 +119,11 @@
 /* ── Money Scale Visualization ── */
 var currentStage = 1;
 var stageAmounts = [
-  'K100',
-  'K1,000',
-  'K23,000',
-  'K500,000',
-  'K50 Million',
+  'K250',
+  'K1,700',
+  'K12,000',
+  'K100,000',
+  'K10 Million',
   'K1 Billion',
   'K20 Billion',
   'K113.8 Billion'
