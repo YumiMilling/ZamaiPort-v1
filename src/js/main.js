@@ -118,25 +118,31 @@
 
 /* ── Money Scale Visualization ── */
 var currentStage = 1;
-var stageAmounts = ['K100', 'K10,000', 'K100,000', 'K1,000,000,000', 'K10,000,000,000', 'K113,800,000,000'];
+var stageAmounts = [
+  'K100',
+  'K1,000',
+  'K23,000',
+  'K500,000',
+  'K50 Million',
+  'K1 Billion',
+  'K20 Billion',
+  'K113.8 Billion'
+];
 
 function goToStage(n) {
   currentStage = n;
-  // Update stages
   document.querySelectorAll('.scale-stage').forEach(function(s) {
     s.classList.remove('active');
     if (parseInt(s.getAttribute('data-stage')) === n) s.classList.add('active');
   });
-  // Update dots
   document.querySelectorAll('.scale-dot').forEach(function(d, i) {
     d.classList.toggle('active', i === n - 1);
   });
-  // Update counter with animation
   var el = document.getElementById('scaleAmount');
   if (el) {
-    el.style.transform = 'scale(1.1)';
+    el.style.transform = 'scale(1.15)';
     el.textContent = stageAmounts[n - 1];
-    setTimeout(function() { el.style.transform = 'scale(1)'; }, 200);
+    setTimeout(function() { el.style.transform = 'scale(1)'; }, 300);
   }
 }
 
@@ -152,9 +158,9 @@ function goToStage(n) {
       var stage = 1;
       var interval = setInterval(function() {
         stage++;
-        if (stage > 6) { clearInterval(interval); return; }
+        if (stage > 8) { clearInterval(interval); return; }
         goToStage(stage);
-      }, 1800);
+      }, 1600);
     }
   }, { threshold: 0.3 });
 

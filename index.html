@@ -73,88 +73,60 @@
   </div>
 </div>
 
-<!-- HOW BIG IS THIS? — Animated money scale visualization -->
+<!-- HOW BIG IS THIS? — Growing block visualization -->
 <section class="section" id="scaleSection">
   <div class="container">
     <span class="eyebrow reveal">To Put This In Perspective</span>
     <h2 class="reveal">How Big Is K113.8 Billion?</h2>
 
-    <!-- Animated scale-up visualization -->
     <div class="scale-viz" id="scaleViz">
-      <!-- The counter -->
       <div class="scale-counter">
-        <span class="scale-amount" id="scaleAmount">K0</span>
+        <span class="scale-amount" id="scaleAmount">K100</span>
       </div>
 
-      <!-- The visual scene -->
       <div class="scale-scene" id="scaleScene">
-        <!-- Stage 1: Single note -->
+        <!-- Each stage: a growing block that always fills the viewport width -->
         <div class="scale-stage active" data-stage="1">
-          <div class="pallet-grid" style="grid-template-columns:1fr">
-            <div class="note"></div>
-          </div>
-          <div class="scale-caption">One K100 note</div>
+          <div class="grow-block" style="width:4%;background:var(--eg)"></div>
+          <div class="scale-caption"><strong>K100</strong><br>A bag of mealie meal to feed a family for a week</div>
         </div>
 
-        <!-- Stage 2: Bundle (100 notes = K10,000) -->
         <div class="scale-stage" data-stage="2">
-          <div class="pallet-grid" style="grid-template-columns:repeat(10,1fr)">
-            <div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div>
-            <div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div>
-          </div>
-          <div class="scale-caption">A bundle — 100 notes<br><strong>K10,000</strong> · One month's rent in Lusaka</div>
+          <div class="grow-block" style="width:8%;background:var(--eg)"></div>
+          <div class="scale-caption"><strong>K1,000</strong><br>Monthly income for a rural household (K185/person)</div>
         </div>
 
-        <!-- Stage 3: Brick (1,000 notes = K100,000) -->
         <div class="scale-stage" data-stage="3">
-          <div class="pallet-grid" style="grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(10,1fr)">
-            <div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div>
-            <div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div>
-            <div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div>
-            <div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div><div class="note"></div>
-          </div>
-          <div class="scale-caption">A brick — 1,000 notes<br><strong>K100,000</strong> · A year's salary for many Zambians</div>
+          <div class="grow-block" style="width:16%;background:var(--eg-mid)"></div>
+          <div class="scale-caption"><strong>K23,000</strong><br>Average annual income — male-headed household</div>
         </div>
 
-        <!-- Stage 4: Pallet (10M = K1 Billion) -->
         <div class="scale-stage" data-stage="4">
-          <div class="pallet-visual">
-            <div class="pallet-box"></div>
-          </div>
-          <div class="scale-caption">One pallet — stacked to the ceiling<br><strong>K1 Billion</strong> · ($50 million)</div>
+          <div class="grow-block" style="width:28%;background:var(--eg-br)"></div>
+          <div class="scale-caption"><strong>K500,000</strong><br>Price of 2 head of cattle — a farmer's life savings</div>
         </div>
 
-        <!-- Stage 5: Warehouse (K10 Billion) -->
         <div class="scale-stage" data-stage="5">
-          <div class="pallet-visual warehouse">
-            <div class="pallet-box"></div><div class="pallet-box"></div><div class="pallet-box"></div>
-            <div class="pallet-box"></div><div class="pallet-box"></div><div class="pallet-box"></div>
-            <div class="pallet-box"></div><div class="pallet-box"></div><div class="pallet-box"></div>
-            <div class="pallet-box"></div>
-          </div>
-          <div class="scale-caption">10 pallets — fills a warehouse<br><strong>K10 Billion</strong> · ($500 million)</div>
+          <div class="grow-block" style="width:45%;background:var(--eg-vi)"></div>
+          <div class="scale-caption"><strong>K50 Million</strong><br>A new borehole for every village in a district</div>
         </div>
 
-        <!-- Stage 6: CATSP total -->
         <div class="scale-stage" data-stage="6">
-          <div class="pallet-visual mega">
-            <div class="pallet-row"><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div></div>
-            <div class="pallet-row"><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div></div>
-            <div class="pallet-row"><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div></div>
-            <div class="pallet-row"><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div></div>
-            <div class="pallet-row"><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div></div>
-            <div class="pallet-row"><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div></div>
-            <div class="pallet-row"><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div></div>
-            <div class="pallet-row"><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div></div>
-            <div class="pallet-row"><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div></div>
-            <div class="pallet-row"><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div></div>
-            <div class="pallet-row"><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm"></div><div class="pallet-box sm last"></div></div>
-          </div>
-          <div class="scale-caption final-caption"><strong>114 pallets.</strong> That's CATSP.<br><strong>K113.8 Billion</strong> · ($5.7 Billion)<br>Enough to fill <strong>12 warehouses</strong> floor to ceiling with K100 notes.</div>
+          <div class="grow-block" style="width:65%;background:var(--cu)"></div>
+          <div class="scale-caption"><strong>K1 Billion</strong> ($50M)<br>Build 200km of feeder roads connecting farmers to markets</div>
+        </div>
+
+        <div class="scale-stage" data-stage="7">
+          <div class="grow-block" style="width:82%;background:var(--cu-mid)"></div>
+          <div class="scale-caption"><strong>K20 Billion</strong> ($1B)<br>Feed every primary school child in Zambia for 3 years</div>
+        </div>
+
+        <div class="scale-stage" data-stage="8">
+          <div class="grow-block full" style="width:100%;background:linear-gradient(135deg,var(--eg) 0%,var(--eg-br) 50%,var(--cu) 100%)"></div>
+          <div class="scale-caption final-caption"><strong>K113.8 Billion</strong> ($5.7B)<br>That is CATSP. The largest agriculture investment in Zambian history.<br><span style="color:var(--t4);font-style:normal;font-size:13px">Every Kwacha, every instrument, every district — accounted for.</span></div>
         </div>
       </div>
 
-      <!-- Progress dots -->
       <div class="scale-dots">
         <button class="scale-dot active" onclick="goToStage(1)"></button>
         <button class="scale-dot" onclick="goToStage(2)"></button>
@@ -162,6 +134,8 @@
         <button class="scale-dot" onclick="goToStage(4)"></button>
         <button class="scale-dot" onclick="goToStage(5)"></button>
         <button class="scale-dot" onclick="goToStage(6)"></button>
+        <button class="scale-dot" onclick="goToStage(7)"></button>
+        <button class="scale-dot" onclick="goToStage(8)"></button>
       </div>
     </div>
   </div>
