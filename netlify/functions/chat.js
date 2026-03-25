@@ -14,25 +14,27 @@ exports.handler = async function(event) {
     return {
       statusCode: 500,
       headers: corsHeaders(),
-      body: JSON.stringify({ error: 'ANTHROPIC_API_KEY not configured in Netlify environment variables' })
+      body: JSON.stringify({ error: { message: 'ANTHROPIC_API_KEY not configured' } })
     };
   }
 
   try {
-    const body = JSON.parse(event.body);
+    const reqBody = JSON.parse(event.body);
+    const isStream = reqBody.stream === true;
 
     const payload = JSON.stringify({
-      model: body.model || 'claude-sonnet-4-6',
-      max_tokens: body.max_tokens || 1024,
-      system: body.system || '',
-      messages: body.messages || []
+      model: reqBody.model || 'claude-sonnet-4-6',
+      max_tokens: reqBody.max_tokens || 1024,
+      system: reqBody.system || '',
+      messages: reqBody.messages || [],
+      stream: isStream
     });
 
     const result = await makeRequest(payload, apiKey);
 
     return {
       statusCode: result.statusCode,
-      headers: corsHeaders(),
+      headers: isStream ? streamHeaders() : corsHeaders(),
       body: result.body
     };
 
@@ -47,7 +49,7 @@ exports.handler = async function(event) {
 
 function makeRequest(payload, apiKey) {
   return new Promise(function(resolve, reject) {
-    const options = {
+    const req = https.request({
       hostname: 'api.anthropic.com',
       port: 443,
       path: '/v1/messages',
@@ -58,9 +60,7 @@ function makeRequest(payload, apiKey) {
         'anthropic-version': '2023-06-01',
         'Content-Length': Buffer.byteLength(payload)
       }
-    };
-
-    const req = https.request(options, function(res) {
+    }, function(res) {
       let body = '';
       res.on('data', function(chunk) { body += chunk; });
       res.on('end', function() {
@@ -80,5 +80,15 @@ function corsHeaders() {
     'Access-Control-Allow-Headers': 'Content-Type',
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     'Content-Type': 'application/json'
+  };
+}
+
+function streamHeaders() {
+  return {
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Content-Type': 'text/event-stream',
+    'Cache-Control': 'no-cache'
   };
 }

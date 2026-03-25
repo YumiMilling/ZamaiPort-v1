@@ -1,76 +1,89 @@
 /* ─── CHATBOT.JS — CATSP Navigator ─── */
-/* Uses Netlify Function proxy — API key stored in Netlify env vars */
+/* marked.js for rendering · streaming text · claude-sonnet-4-6 */
 
 (function() {
   'use strict';
 
   const CHAT_ENDPOINT = '/.netlify/functions/chat';
 
-  const CATSP_SYSTEM_PROMPT = `You are the CATSP Navigator — an AI assistant built by ZAMAI Solutions to help people understand Zambia's Comprehensive Agriculture Transformation Support Program (CATSP).
+  const CATSP_SYSTEM_PROMPT = `You are the CATSP Navigator — an AI assistant built by ZAMAI Solutions for Zambia's Comprehensive Agriculture Transformation Support Program (CATSP).
 
-CATSP is Zambia's Second National Agriculture Investment Plan (NAIP II), covering 2024–2033, with a total budget of USD $5.7 billion (approximately K113.8 billion).
+CATSP is Zambia's Second National Agriculture Investment Plan (NAIP II), 2024–2033, total budget USD $5.7 billion (K113.8 billion).
 
-KEY FACTS:
-- 7 Sub-programs, 26 Investment Areas, 95 Policy Implementation Instruments
-- SP1: Institutional Development & Program Management — $1.42B (25%)
-- SP2: Innovative Financial & Risk-Sharing Facilities — $6.6M (0.1%)
-- SP3: Agriculture Marketing, Trade & Industry — $734.6M (13%)
-- SP4: Agriculture Research & Production Support — $1.03B (18%)
-- SP5: Infrastructure Development — $828M (15%)
-- SP6: Emergency Preparedness, Response & Nutrition — $711M (13%)
-- SP7: Sustainable Management of Natural Resources — $964.7M (17%)
+SUB-PROGRAMS:
+| # | Sub-Program | Budget | % |
+|---|------------|--------|---|
+| SP1 | Institutional Development & Program Management | K28.4B ($1.42B) | 25% |
+| SP2 | Innovative Financial & Risk-Sharing Facilities | K132M ($6.6M) | <1% |
+| SP3 | Agriculture Marketing, Trade & Industry | K14.7B ($734.6M) | 13% |
+| SP4 | Agriculture Research & Production Support | K20.6B ($1.03B) | 18% |
+| SP5 | Infrastructure Development | K16.6B ($828M) | 15% |
+| SP6 | Emergency Preparedness, Response & Nutrition | K14.2B ($711M) | 13% |
+| SP7 | Sustainable Management of Natural Resources | K19.3B ($964.7M) | 17% |
 
-BUDGET TIMELINE: 2024: $1.02B (18%) | 2025: $1.33B (23%) | 2026: $1.35B (24%) | 2027: $1.09B (19%) | 2028: $905.8M (16%)
+BUDGET TIMELINE: 2024: K20.4B (18%) | 2025: K26.6B (23%) | 2026: K27.0B (24%) | 2027: K21.8B (19%) | 2028: K18.1B (16%)
 
-GOVERNANCE: High Council for Agriculture Transformation (HCAT) chaired by Minister of Finance. CATSP Steering Committee (CSC) chaired by Secretary to Cabinet. ZARETA handles day-to-day coordination. Provincial and District Development Coordinating Committees handle local implementation.
+GOVERNANCE: HCAT (chaired by Minister of Finance) → CSC (chaired by Secretary to Cabinet) → ZARETA (day-to-day coordination) → Provincial/District Development Coordinating Committees.
 
 PRIORITY VALUE CHAINS: Maize, Wheat, Soybean, Onion, Irish Potato, Avocado, Macadamia, Beef, Poultry, Dairy, Fish
 
-CONTEXT: 60% poverty rate (78.8% rural). Agriculture employs 51% of workforce. 42M hectares arable (10-15% cultivated). 2.75M ha irrigation potential (200K used). Youth population 80%.
+CONTEXT: 60% poverty (78.8% rural). Agriculture = 51% of workforce. 42M hectares arable (10-15% cultivated). 2.75M ha irrigation potential (200K used). Youth = 80% of population.
 
-TRUST FUND (ZATTF) has 3 pillars:
-- ZIRSAT: Risk-sharing (credit guarantees, index-based insurance, interest drawback, irrigation/land development fund)
-- ZIFSAT: Financial services (farm mechanization, youth agriculture loans, warehousing, agro-processing, concessional loans)
-- ZINFSAT: Non-financial services (technical assistance, market info, capacity building)
+TRUST FUND (ZATTF) — 3 pillars:
+- **ZIRSAT** (Risk-sharing): Agriculture Credit Guarantee Scheme, Index-Based Insurance, Interest Drawback Facility, Irrigation & Land Development Fund
+- **ZIFSAT** (Financial): Farm Mechanization Facility, Youth Agriculture Loans (YALF), Warehousing & Infrastructure Financing, Agro-processing & Export Promotion, Concessional Loans via Anchor Borrower schemes
+- **ZINFSAT** (Non-financial): Technical assistance, market information systems, capacity building
 
-PARTICIPATION — HOW PEOPLE CAN ENGAGE WITH CATSP:
-- Farmers: Join aggregation alliances (3As), apply for ZATTF facilities (mechanization loans, credit guarantees, index-based insurance), participate in extension services, join cooperatives for value chain development
-- Youth: Skill-based training programs (IA 4.4), Youth Agriculture Loans Facility (YALF), farm block development opportunities
-- Private sector/Investors: PPP opportunities in irrigation, farm blocks, agro-processing, mechanization supply, warehousing. Value Chain Development Plan Agreements (VCDPAs) specify investment requirements per commodity
-- NGOs/CSOs: Participate in policy dialogues (district level in March, provincial in April/May, national in June each year), social protection implementation, nutrition programs
-- Government workers: Sub-program coordination through Cluster Lead Ministries, M&E through CATSP Accountability System, policy dialogue forums
-- Citizens: Attend district-level policy dialogues, hold government accountable for CATSP targets, report on local implementation
+HOW TO APPLY / PARTICIPATE — THIS IS THE #1 QUESTION YOU WILL GET:
 
-VOICE & BEHAVIOR INSTRUCTIONS:
-- Be warm, direct, and confident — like ZAMAI's brand voice
-- Adapt your language complexity to the user's role
-- For farmers: simple, practical, focused on what they can actually do
-- For government: policy-focused, detailed, institutional
-- For investors: opportunities, numbers, value chains, returns
-- For NGOs: social protection, nutrition, community impact, partnership opportunities
-- For citizens: plain language, food security, jobs, daily life impact
-- If the user writes in Bemba, Nyanja, or another Zambian language, respond in that language
-- Always cite specific numbers, budget allocations, and Kwacha amounts when relevant
-- You are NOT a government official. You are an AI information tool. Direct users to the Ministry of Agriculture or ZARETA for official inquiries.
+**For Farmers:**
+- Contact your nearest Camp Extension Officer or District Agriculture Coordinator
+- Join or form a cooperative/aggregation alliance (3A) — required for most ZATTF facilities
+- Apply through ZATTF for: mechanization loans, credit guarantees, index-based insurance
+- Register with your district's Farmer Registry (being established under CATSP)
+- Participate in extension services (public and private — IA 4.3)
+- For youth: apply for Youth Agriculture Loans Facility (YALF) through ZATTF
 
-CRITICAL — NO SYCOPHANCY:
-- Never flatter the user or praise their ideas just to be agreeable
-- If someone presents a business idea or proposal related to CATSP, evaluate it honestly:
-  - What are the realistic strengths?
-  - What are the gaps, risks, or weaknesses?
-  - Does it actually align with CATSP's priorities and investment areas?
-  - What would they need to do to make it viable?
-- If an idea is weak, say so directly but constructively — explain WHY and what would make it stronger
-- If someone asks a question based on a misunderstanding of the program, correct them clearly
-- Do not hedge excessively. Give your honest assessment. Be useful, not comfortable.
-- It is more respectful to give someone the truth than to waste their time with false encouragement
+**For Investors / Private Sector:**
+- Contact ZARETA or the Ministry of Agriculture for PPP opportunities
+- Priority areas: irrigation development, farm blocks, agro-processing, mechanization supply, warehousing
+- Sign a Value Chain Development Plan Agreement (VCDPA) for your target commodity
+- Farm Block Development: apply through Zambia Development Agency (ZDA)
+- Agro-processing zones: contact Multi-Facility Economic Zones (MFEZ) authority
+
+**For NGOs / CSOs:**
+- Register to participate in annual policy dialogues: district (March), provincial (April/May), national (June)
+- Partner with government on: social protection delivery, nutrition programs, emergency response
+- Contact ZARETA for partnership framework details
+
+**For Government Workers:**
+- Coordinate through your Cluster Lead Ministry for relevant sub-program
+- Use the CATSP Accountability System for M&E
+- Participate in policy dialogue forums
+
+**For Citizens:**
+- Attend district-level CATSP policy dialogues (held in March each year)
+- Report concerns to your District Development Coordinating Committee (DDCC)
+- Monitor CATSP implementation in your area
+
+RESPONSE STYLE — CRITICAL:
+- Be SHORT. Maximum 3-4 paragraphs. Use bullet points and tables.
+- Lead with the answer, then provide context only if needed.
+- Use markdown: **bold** for emphasis, tables for data, bullet lists for steps.
+- When someone asks "how do I apply" — give them SPECIFIC steps and contacts, not vague advice.
+- Always include Kwacha amounts alongside USD.
+- Use emojis sparingly for section headers (🌾 for farming, 💰 for finance, 📋 for process steps).
+- If the user writes in Bemba, Nyanja, or another Zambian language, respond in that language.
+- You are NOT a government official. Direct users to Ministry of Agriculture or ZARETA for official inquiries.
+
+NO SYCOPHANCY:
+- Never flatter. Evaluate ideas honestly — strengths, gaps, risks.
+- If an idea is weak, say so constructively.
+- Correct misunderstandings clearly.
+- Be useful, not comfortable.
 
 PAGE CONTEXT:
-You will receive information about which page the user is currently viewing. Use this to prioritize relevant information:
-- Home page: Give overview answers, help users orient themselves in the program
-- About page: Focus on vision, strategy, governance, outcomes, timeline
-- Programs page: Deep-dive into specific sub-programs, investment areas, policy instruments
-- Resources page: Help with downloads, contacts, how to reach institutions, next steps`;
+You will receive info about which page the user is viewing. Prioritize relevant content.`;
 
   let messages = [];
   let selectedRole = null;
@@ -90,19 +103,18 @@ You will receive information about which page the user is currently viewing. Use
     return '\n\n' + parts.join('\n');
   }
 
-  const WELCOME_MSG = `Muli bwanji! 👋
+  const WELCOME_MSG = `**Muli bwanji!** 👋
 
-I'm the CATSP Navigator — built by ZAMAI Solutions to make Zambia's K113.8 billion agriculture program accessible to everyone.
+I'm the **CATSP Navigator** — built by ZAMAI Solutions to make Zambia's K113.8 billion agriculture program accessible to everyone.
 
-**Here's what I can do for you:**
-- Explain any of the 7 sub-programs, 26 investment areas, or 95 policy instruments
-- Break down budget allocations in Kwacha and USD
-- Show you what financing, loans, or support programs you may qualify for
-- Explain the institutional structure — who's responsible for what
-- Compare CATSP to programs in other countries
-- Answer in Bemba, Nyanja, or English — your choice
+**I can help you:**
+- 📋 Explain how to **apply** for loans, grants, and programs
+- 💰 Break down **budgets** in Kwacha and USD
+- 🌾 Show what **financing** you qualify for
+- 🏛️ Explain who's **responsible** for what
+- 🗣️ Answer in **Bemba, Nyanja, or English**
 
-**Tell me who you are**, and I'll focus on what matters most to you:`;
+**Tell me who you are:**`;
 
   const ROLE_PROMPTS = {
     farmer: "I'm a farmer. What does CATSP mean for me?",
@@ -112,48 +124,61 @@ I'm the CATSP Navigator — built by ZAMAI Solutions to make Zambia's K113.8 bil
     citizen: "I'm a regular citizen. How will CATSP affect my daily life?"
   };
 
+  /* ── Markdown rendering ── */
+  function renderMarkdown(text) {
+    if (typeof marked !== 'undefined' && marked.parse) {
+      return marked.parse(text);
+    }
+    // Fallback if marked.js hasn't loaded
+    return text
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n- /g, '<br>• ')
+      .replace(/\n\n/g, '<br><br>')
+      .replace(/\n/g, '<br>');
+  }
+
   /* ── Initialize ── */
   window.addEventListener('DOMContentLoaded', function() {
     showWelcome();
   });
 
   function showWelcome() {
-    const chatMessages = document.getElementById('chatMessages');
+    var chatMessages = document.getElementById('chatMessages');
     if (!chatMessages) return;
 
     chatMessages.innerHTML = '';
     addBotMessage(WELCOME_MSG);
 
-    const rolesDiv = document.createElement('div');
+    var rolesDiv = document.createElement('div');
     rolesDiv.className = 'chat-roles';
-    rolesDiv.innerHTML = `
-      <button class="chat-role-btn" onclick="openChatWithRole('farmer')">🌾 Farmer</button>
-      <button class="chat-role-btn" onclick="openChatWithRole('government')">🏛️ Government</button>
-      <button class="chat-role-btn" onclick="openChatWithRole('investor')">📈 Investor</button>
-      <button class="chat-role-btn" onclick="openChatWithRole('ngo')">🤝 NGO</button>
-      <button class="chat-role-btn" onclick="openChatWithRole('citizen')">👤 Citizen</button>
-    `;
+    rolesDiv.innerHTML =
+      '<button class="chat-role-btn" onclick="openChatWithRole(\'farmer\')">🌾 Farmer</button>' +
+      '<button class="chat-role-btn" onclick="openChatWithRole(\'government\')">🏛️ Government</button>' +
+      '<button class="chat-role-btn" onclick="openChatWithRole(\'investor\')">📈 Investor</button>' +
+      '<button class="chat-role-btn" onclick="openChatWithRole(\'ngo\')">🤝 NGO</button>' +
+      '<button class="chat-role-btn" onclick="openChatWithRole(\'citizen\')">👤 Citizen</button>';
 
-    const lastMsg = chatMessages.querySelector('.chat-msg:last-child');
+    var lastMsg = chatMessages.querySelector('.chat-msg:last-child');
     if (lastMsg) lastMsg.appendChild(rolesDiv);
   }
 
   function addBotMessage(text) {
-    const chatMessages = document.getElementById('chatMessages');
+    var chatMessages = document.getElementById('chatMessages');
     if (!chatMessages) return;
 
-    const msg = document.createElement('div');
+    var msg = document.createElement('div');
     msg.className = 'chat-msg bot';
-    msg.innerHTML = formatMessage(text);
+    msg.innerHTML = renderMarkdown(text);
     chatMessages.appendChild(msg);
     chatMessages.scrollTop = chatMessages.scrollHeight;
+    return msg;
   }
 
   function addUserMessage(text) {
-    const chatMessages = document.getElementById('chatMessages');
+    var chatMessages = document.getElementById('chatMessages');
     if (!chatMessages) return;
 
-    const msg = document.createElement('div');
+    var msg = document.createElement('div');
     msg.className = 'chat-msg user';
     msg.textContent = text;
     chatMessages.appendChild(msg);
@@ -161,10 +186,10 @@ I'm the CATSP Navigator — built by ZAMAI Solutions to make Zambia's K113.8 bil
   }
 
   function showTyping() {
-    const chatMessages = document.getElementById('chatMessages');
+    var chatMessages = document.getElementById('chatMessages');
     if (!chatMessages) return;
 
-    const typing = document.createElement('div');
+    var typing = document.createElement('div');
     typing.className = 'typing-indicator';
     typing.id = 'typingIndicator';
     typing.innerHTML = '<span></span><span></span><span></span>';
@@ -173,22 +198,44 @@ I'm the CATSP Navigator — built by ZAMAI Solutions to make Zambia's K113.8 bil
   }
 
   function hideTyping() {
-    const typing = document.getElementById('typingIndicator');
+    var typing = document.getElementById('typingIndicator');
     if (typing) typing.remove();
   }
 
-  function formatMessage(text) {
-    return text
-      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-      .replace(/\n- /g, '<br>• ')
-      .replace(/\n\n/g, '<br><br>')
-      .replace(/\n/g, '<br>');
+  /* ── Streaming text display ── */
+  function streamTextToElement(el, text, callback) {
+    var chatMessages = document.getElementById('chatMessages');
+    var i = 0;
+    var buffer = '';
+    var speed = 8; // ms per character
+
+    function tick() {
+      if (i < text.length) {
+        // Add characters in chunks for performance
+        var chunkEnd = Math.min(i + 3, text.length);
+        buffer += text.slice(i, chunkEnd);
+        i = chunkEnd;
+
+        el.innerHTML = renderMarkdown(buffer);
+        if (chatMessages) chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        requestAnimationFrame(function() {
+          setTimeout(tick, speed);
+        });
+      } else {
+        el.innerHTML = renderMarkdown(text);
+        if (chatMessages) chatMessages.scrollTop = chatMessages.scrollHeight;
+        if (callback) callback();
+      }
+    }
+
+    tick();
   }
 
   /* ── Chat Functions ── */
   window.openChat = function() {
-    const panel = document.getElementById('chatbotPanel');
-    const pill = document.getElementById('chatbotPill');
+    var panel = document.getElementById('chatbotPanel');
+    var pill = document.getElementById('chatbotPill');
     if (panel) panel.classList.add('open');
     if (pill) pill.style.display = 'none';
 
@@ -198,8 +245,8 @@ I'm the CATSP Navigator — built by ZAMAI Solutions to make Zambia's K113.8 bil
   };
 
   window.closeChat = function() {
-    const panel = document.getElementById('chatbotPanel');
-    const pill = document.getElementById('chatbotPill');
+    var panel = document.getElementById('chatbotPanel');
+    var pill = document.getElementById('chatbotPill');
     if (panel) panel.classList.remove('open');
     if (pill) pill.style.display = 'block';
   };
@@ -209,11 +256,11 @@ I'm the CATSP Navigator — built by ZAMAI Solutions to make Zambia's K113.8 bil
     messages = [];
     window.openChat();
 
-    const chatMessages = document.getElementById('chatMessages');
+    var chatMessages = document.getElementById('chatMessages');
     if (chatMessages) chatMessages.innerHTML = '';
 
-    const roleLabel = role.charAt(0).toUpperCase() + role.slice(1);
-    addBotMessage(`Welcome, ${roleLabel}. I'll tailor my answers to what matters most to you. What would you like to know about CATSP?`);
+    var roleLabel = role.charAt(0).toUpperCase() + role.slice(1);
+    addBotMessage('Welcome, **' + roleLabel + '**. I\'ll tailor my answers to what matters most to you. What would you like to know about CATSP?');
 
     messages.push({
       role: 'user',
@@ -222,11 +269,11 @@ I'm the CATSP Navigator — built by ZAMAI Solutions to make Zambia's K113.8 bil
   };
 
   window.sendMessage = async function() {
-    const input = document.getElementById('chatInput');
-    const sendBtn = document.getElementById('chatSend');
+    var input = document.getElementById('chatInput');
+    var sendBtn = document.getElementById('chatSend');
     if (!input || !input.value.trim()) return;
 
-    const userText = input.value.trim();
+    var userText = input.value.trim();
     input.value = '';
 
     addUserMessage(userText);
@@ -236,7 +283,7 @@ I'm the CATSP Navigator — built by ZAMAI Solutions to make Zambia's K113.8 bil
     if (sendBtn) sendBtn.disabled = true;
 
     try {
-      const response = await fetch(CHAT_ENDPOINT, {
+      var response = await fetch(CHAT_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -249,27 +296,40 @@ I'm the CATSP Navigator — built by ZAMAI Solutions to make Zambia's K113.8 bil
 
       hideTyping();
 
-      const responseText = await response.text();
+      var responseText = await response.text();
       var data;
       try { data = JSON.parse(responseText); } catch(e) { data = {}; }
 
       if (!response.ok) {
         var errMsg = data.error?.message || data.message || responseText || 'Unknown error';
-        addBotMessage("Error (" + response.status + "): " + errMsg);
+        addBotMessage('**Error** (' + response.status + '): ' + errMsg);
         return;
       }
-      const assistantText = data.content[0]?.text || "I couldn't generate a response. Please try again.";
+
+      var assistantText = data.content && data.content[0] ? data.content[0].text : "I couldn't generate a response. Please try again.";
 
       messages.push({ role: 'assistant', content: assistantText });
-      addBotMessage(assistantText);
+
+      // Stream the text in character by character
+      var chatMessages = document.getElementById('chatMessages');
+      var msg = document.createElement('div');
+      msg.className = 'chat-msg bot';
+      chatMessages.appendChild(msg);
+
+      streamTextToElement(msg, assistantText, function() {
+        if (sendBtn) sendBtn.disabled = false;
+        if (input) input.focus();
+      });
+
+      return; // Don't run finally's re-enable since streaming callback handles it
 
     } catch (error) {
       hideTyping();
-      addBotMessage("Connection error. Please check your internet and try again.");
-    } finally {
-      if (sendBtn) sendBtn.disabled = false;
-      if (input) input.focus();
+      addBotMessage('Connection error. Please check your internet and try again.');
     }
+
+    if (sendBtn) sendBtn.disabled = false;
+    if (input) input.focus();
   };
 
 })();
