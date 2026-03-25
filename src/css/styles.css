@@ -45,7 +45,7 @@
   --header-border:rgba(0,0,0,.06);
 
   /* Fonts */
-  --display:'Syne',sans-serif;
+  --display:'Plus Jakarta Sans',sans-serif;
   --serif:'Cormorant Garamond',Georgia,serif;
   --body:'DM Sans',sans-serif;
 
@@ -93,7 +93,7 @@ h1,h2,h3,h4{
   color:var(--t1);
 }
 
-h1{font-size:clamp(var(--xl),8vw,var(--2xl));font-weight:800;letter-spacing:-0.02em}
+h1{font-size:clamp(28px,5vw,var(--2xl));font-weight:800;letter-spacing:-0.02em}
 h2{font-size:clamp(var(--lg),5vw,var(--xl));font-weight:700}
 h3{font-size:var(--lg);font-weight:700}
 h4{font-size:20px;font-weight:700}
@@ -130,6 +130,7 @@ a:hover{color:var(--cu)}
   max-width:var(--max-w);
   margin:0 auto;
   padding:0 var(--sp4);
+  overflow:hidden;
 }
 
 .section{
@@ -234,6 +235,8 @@ a:hover{color:var(--cu)}
   padding:var(--sp6) var(--sp4) var(--sp7);
   position:relative;
   overflow:hidden;
+  word-wrap:break-word;
+  overflow-wrap:break-word;
 }
 
 .hero::before{
@@ -289,10 +292,11 @@ a:hover{color:var(--cu)}
 .hero h1 .accent{color:var(--eg-hi)}
 .hero h1 .amount{
   display:block;
-  font-size:clamp(var(--2xl),12vw,110px);
+  font-size:clamp(32px,8vw,80px);
   color:var(--eg-br);
   line-height:1;
-  letter-spacing:-0.03em;
+  letter-spacing:-0.04em;
+  word-break:break-all;
 }
 
 .hero-subtitle{
@@ -1147,8 +1151,16 @@ a:hover{color:var(--cu)}
 
 /* ─── BAR CHART ─── */
 .bar-chart { display: flex; flex-direction: column; gap: 12px; margin-top: var(--sp4); }
-.bar-row { display: grid; grid-template-columns: 180px 1fr 80px; gap: var(--sp3); align-items: center; }
-.bar-name { font-size: var(--sm); font-weight: 500; color: var(--t1); }
+/* Budget donut + bar side-by-side layout */
+.budget-layout{
+  display:grid;
+  grid-template-columns:280px 1fr;
+  gap:var(--sp6);
+  align-items:start;
+  margin-top:var(--sp5);
+}
+.bar-row { display: grid; grid-template-columns: 140px 1fr 80px; gap: var(--sp2); align-items: center; }
+.bar-name { font-size: var(--sm); font-weight: 500; color: var(--t1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bar-track { height: 28px; background: var(--s1); border-radius: 4px; overflow: hidden; position: relative; }
 .bar-fill { height: 100%; border-radius: 4px; transition: width 1.2s cubic-bezier(.4,0,.2,1); width: 0; }
 .bar-fill.eg { background: linear-gradient(90deg, var(--eg), var(--eg-br)); }
@@ -1209,7 +1221,14 @@ a:hover{color:var(--cu)}
   .nav-toggle.active span:nth-child(2){opacity:0}
   .nav-toggle.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
 
-  .hero{min-height:auto;padding-top:120px;padding-bottom:var(--sp6)}
+  .hero{min-height:auto;padding-top:90px;padding-bottom:var(--sp4)}
+  .hero-body{padding:0}
+  h1{font-size:clamp(24px,5vw,42px)}
+  .hero h1 .amount{font-size:clamp(28px,10vw,60px)}
+  .hero-subtitle{font-size:16px}
+  .hero-kicker-text{font-size:10px;letter-spacing:.2em}
+  .hero-tags{gap:var(--sp2)}
+  .hero-tag{font-size:12px}
 
   .stats-grid{grid-template-columns:repeat(2,1fr);gap:var(--sp3)}
   .audience-grid{grid-template-columns:1fr 1fr}
@@ -1218,11 +1237,15 @@ a:hover{color:var(--cu)}
   .outcome-grid{grid-template-columns:1fr}
   .timeline{flex-direction:column}
 
-  .bar-row { grid-template-columns: 1fr; gap: 4px; }
-  .bar-value { text-align: left; }
-  .context-grid { grid-template-columns: 1fr; }
-  .warning-grid { grid-template-columns: 1fr; }
-  .donut-chart { width: 220px; height: 220px; }
+  .budget-layout{grid-template-columns:1fr;gap:var(--sp4)}
+  .donut-chart{width:200px;height:200px}
+  .bar-row{grid-template-columns:100px 1fr 70px;gap:var(--sp1)}
+  .bar-name{font-size:12px}
+  .bar-value{font-size:12px}
+  .bar-track{height:22px}
+  .context-grid{grid-template-columns:1fr}
+  .warning-grid{grid-template-columns:1fr 1fr}
+  .warning-number{font-size:var(--lg)}
 
   .chatbot-panel{
     bottom:0;
@@ -1238,4 +1261,13 @@ a:hover{color:var(--cu)}
   .audience-grid{grid-template-columns:1fr}
   .stats-grid{grid-template-columns:1fr 1fr}
   .footer-inner{flex-direction:column;text-align:center}
+  .bar-row{grid-template-columns:1fr;gap:2px}
+  .bar-name{font-size:11px}
+  .bar-value{text-align:left;font-size:11px}
+  .bar-track{height:18px}
+  .warning-grid{grid-template-columns:1fr}
+  .donut-chart{width:180px;height:180px}
+  .hero-tags{gap:var(--sp2)}
+  .hero-tag{font-size:12px}
+  .context-big{font-size:32px}
 }
