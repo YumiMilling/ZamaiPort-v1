@@ -240,7 +240,7 @@ I'm the CATSP Navigator — built by ZAMAI Solutions to make Zambia's K113.8 bil
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: 'claude-sonnet-4-6-20250514',
+          model: 'claude-sonnet-4-6',
           max_tokens: 1024,
           system: CATSP_SYSTEM_PROMPT + getContextSuffix(),
           messages: messages.slice(-10)
