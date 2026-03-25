@@ -22,7 +22,7 @@ exports.handler = async function(event) {
     const body = JSON.parse(event.body);
 
     const payload = JSON.stringify({
-      model: body.model || 'claude-3-haiku-20240307',
+      model: body.model || 'claude-haiku-4-5-20241022',
       max_tokens: body.max_tokens || 1024,
       system: body.system || '',
       messages: body.messages || []
