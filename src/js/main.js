@@ -116,6 +116,51 @@
 
 })();
 
+/* ── Money Scale Visualization ── */
+var currentStage = 1;
+var stageAmounts = ['K100', 'K10,000', 'K100,000', 'K1,000,000,000', 'K10,000,000,000', 'K113,800,000,000'];
+
+function goToStage(n) {
+  currentStage = n;
+  // Update stages
+  document.querySelectorAll('.scale-stage').forEach(function(s) {
+    s.classList.remove('active');
+    if (parseInt(s.getAttribute('data-stage')) === n) s.classList.add('active');
+  });
+  // Update dots
+  document.querySelectorAll('.scale-dot').forEach(function(d, i) {
+    d.classList.toggle('active', i === n - 1);
+  });
+  // Update counter with animation
+  var el = document.getElementById('scaleAmount');
+  if (el) {
+    el.style.transform = 'scale(1.1)';
+    el.textContent = stageAmounts[n - 1];
+    setTimeout(function() { el.style.transform = 'scale(1)'; }, 200);
+  }
+}
+
+// Auto-play on scroll into view
+(function() {
+  var viz = document.getElementById('scaleViz');
+  if (!viz || !('IntersectionObserver' in window)) return;
+
+  var played = false;
+  var observer = new IntersectionObserver(function(entries) {
+    if (entries[0].isIntersecting && !played) {
+      played = true;
+      var stage = 1;
+      var interval = setInterval(function() {
+        stage++;
+        if (stage > 6) { clearInterval(interval); return; }
+        goToStage(stage);
+      }, 1800);
+    }
+  }, { threshold: 0.3 });
+
+  observer.observe(viz);
+})();
+
 /* ── Accordion ── */
 function toggleAccordion(button) {
   const item = button.parentElement;
