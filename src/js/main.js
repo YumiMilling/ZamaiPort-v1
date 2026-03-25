@@ -1,22 +1,5 @@
 /* ─── MAIN.JS — CATSP Portal ─── */
 
-/* ── Theme Toggle (runs immediately to prevent flash) ── */
-(function() {
-  var saved = localStorage.getItem('catsp-theme');
-  if (saved) {
-    document.documentElement.setAttribute('data-theme', saved);
-  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-    document.documentElement.setAttribute('data-theme', 'light');
-  }
-})();
-
-function toggleTheme() {
-  var current = document.documentElement.getAttribute('data-theme') || 'dark';
-  var next = current === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', next);
-  localStorage.setItem('catsp-theme', next);
-}
-
 (function() {
   'use strict';
 

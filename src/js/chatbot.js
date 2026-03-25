@@ -191,7 +191,7 @@ Tell me who you are, and I'll help you find exactly what matters to you.`;
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: 'claude-sonnet-4-5-20241022',
+          model: 'claude-sonnet-4-6-20250514',
           max_tokens: 1024,
           system: CATSP_SYSTEM_PROMPT + (selectedRole ? '\n\nThe user identified as: ' + selectedRole : ''),
           messages: messages.slice(-10)
