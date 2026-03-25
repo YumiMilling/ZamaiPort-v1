@@ -1176,6 +1176,49 @@ a:hover{color:var(--cu)}
 .context-note { font-size: var(--xs); color: var(--t4); }
 
 /* ─── WARNING SECTION ─── */
+/* Money stack visual */
+.money-visual{text-align:center}
+.money-stack{
+  max-width:500px;
+  margin:0 auto;
+}
+.stack-label{
+  font-family:var(--display);
+  font-size:clamp(18px,3vw,28px);
+  font-weight:800;
+  color:var(--t1);
+  letter-spacing:.02em;
+  margin-bottom:var(--sp3);
+}
+.stack-bars{
+  display:flex;
+  flex-direction:column;
+  height:320px;
+  border-radius:4px;
+  overflow:hidden;
+  gap:2px;
+  box-shadow:0 8px 32px rgba(7,50,51,.12);
+}
+.stack-bar{
+  width:100%;
+  transition:height 1s cubic-bezier(.4,0,.2,1);
+  position:relative;
+  cursor:default;
+}
+.stack-bar:hover{filter:brightness(1.15)}
+.stack-note{
+  font-family:var(--serif);
+  font-size:clamp(16px,2vw,20px);
+  font-style:italic;
+  color:var(--t2);
+  margin-top:var(--sp4);
+  line-height:1.6;
+  max-width:440px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.stack-note strong{color:var(--eg-br);font-weight:500;font-style:normal}
+
 .warning-section { background: var(--s2); border-left: 3px solid #BF1020; padding: var(--sp5) var(--sp4); margin-top: var(--sp5); border: 1px solid var(--s3); border-left: 3px solid #BF1020; }
 .warning-section h3 { color: #BF1020; margin-bottom: var(--sp2); }
 .warning-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--sp4); margin-top: var(--sp4); }

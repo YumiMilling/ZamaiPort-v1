@@ -249,13 +249,15 @@ I'm the CATSP Navigator — built by ZAMAI Solutions to make Zambia's K113.8 bil
 
       hideTyping();
 
+      const responseText = await response.text();
+      var data;
+      try { data = JSON.parse(responseText); } catch(e) { data = {}; }
+
       if (!response.ok) {
-        const err = await response.json().catch(function() { return {}; });
-        addBotMessage("Something went wrong: " + (err.error?.message || 'Please try again.'));
+        var errMsg = data.error?.message || data.message || responseText || 'Unknown error';
+        addBotMessage("Error (" + response.status + "): " + errMsg);
         return;
       }
-
-      const data = await response.json();
       const assistantText = data.content[0]?.text || "I couldn't generate a response. Please try again.";
 
       messages.push({ role: 'assistant', content: assistantText });

@@ -28,19 +28,19 @@ exports.handler = async function(event) {
       messages: body.messages || []
     });
 
-    const data = await makeRequest(payload, apiKey);
+    const result = await makeRequest(payload, apiKey);
 
     return {
-      statusCode: 200,
+      statusCode: result.statusCode,
       headers: corsHeaders(),
-      body: data
+      body: result.body
     };
 
   } catch (error) {
     return {
-      statusCode: error.statusCode || 500,
+      statusCode: 500,
       headers: corsHeaders(),
-      body: JSON.stringify({ error: error.message || 'Unknown error' })
+      body: JSON.stringify({ error: { message: 'Function error: ' + error.message } })
     };
   }
 };
@@ -64,13 +64,7 @@ function makeRequest(payload, apiKey) {
       let body = '';
       res.on('data', function(chunk) { body += chunk; });
       res.on('end', function() {
-        if (res.statusCode >= 200 && res.statusCode < 300) {
-          resolve(body);
-        } else {
-          const err = new Error(body);
-          err.statusCode = res.statusCode;
-          reject(err);
-        }
+        resolve({ statusCode: res.statusCode, body: body });
       });
     });
 
