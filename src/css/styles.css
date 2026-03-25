@@ -1036,6 +1036,70 @@ a:hover{color:var(--cu)}
 }
 .chat-msg.bot hr{border:none;border-top:1px solid var(--s4);margin:10px 0}
 
+/* Copy button */
+.copy-btn{
+  position:absolute;
+  top:6px;
+  right:6px;
+  background:var(--s3);
+  border:none;
+  border-radius:4px;
+  padding:4px 6px;
+  cursor:pointer;
+  opacity:0;
+  transition:opacity .2s;
+  color:var(--t3);
+  display:flex;
+  align-items:center;
+}
+.chat-msg.bot:hover .copy-btn{opacity:1}
+.copy-btn:hover{background:var(--s4);color:var(--t1)}
+
+/* Message limit notice */
+.msg-limit-notice{
+  text-align:center;
+  font-size:var(--xs);
+  color:var(--cu);
+  font-weight:500;
+  letter-spacing:.1em;
+  padding:4px 0;
+}
+
+/* Share buttons */
+.share-bar{
+  display:flex;
+  align-items:center;
+  gap:var(--sp2);
+  padding:var(--sp2) 0;
+}
+.share-label{
+  font-size:var(--xs);
+  color:var(--t4);
+  font-weight:500;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.share-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  border:1px solid var(--s3);
+  background:var(--s2);
+  cursor:pointer;
+  transition:all .2s;
+  color:var(--t3);
+}
+.share-btn:hover{
+  border-color:var(--eg-br);
+  color:var(--eg-br);
+  transform:translateY(-2px);
+  box-shadow:0 2px 8px rgba(7,50,51,.1);
+}
+.share-btn svg{width:16px;height:16px}
+
 .chat-roles{
   display:flex;
   flex-wrap:wrap;
