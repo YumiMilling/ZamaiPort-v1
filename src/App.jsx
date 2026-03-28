@@ -60,7 +60,7 @@ function App() {
 
         <div ref={scrollRef} className="flex-1 overflow-y-auto px-6 py-6">
           {messages.length === 0 ? (
-            <EmptyState onSend={sendMessage} />
+            <EmptyState onSend={sendMessage} onBriefing={() => sendMessage(BRIEFING_PROMPT)} />
           ) : (
             <div className="max-w-3xl mx-auto">
               {messages.map((msg, i) => (
@@ -85,7 +85,22 @@ function App() {
   );
 }
 
-function EmptyState({ onSend }) {
+const BRIEFING_PROMPT = `Generate my weekly briefing. Search for and analyse:
+1. Zambia business and economic news from the past week
+2. Agriculture, food, and agritech developments in Zambia and Africa
+3. Government policy changes affecting business in Zambia
+4. AI and technology trends relevant to consultancies
+5. Global developments that could impact Zambian businesses
+
+Structure it as a proper executive briefing with:
+- Top 3-5 headlines with analysis of what they mean for Zamai
+- Key data points and statistics
+- Opportunities or risks to watch
+- 2-3 recommended actions for this week
+
+Cite all sources with links.`;
+
+function EmptyState({ onSend, onBriefing }) {
   const starters = [
     { label: 'Research a topic', text: 'Research the current state of digital agriculture in Zambia', agent: 'Scout' },
     { label: 'Draft an email', text: 'Draft a professional email introducing Zamai Solutions to a potential partner', agent: 'Pen' },
@@ -101,6 +116,21 @@ function EmptyState({ onSend }) {
       <p className="text-sm text-t3 mb-8">
         Your six agents, one orchestrator. Ask anything — Bridge will route it.
       </p>
+
+      {/* Weekly Briefing CTA */}
+      <button
+        onClick={onBriefing}
+        className="w-full mb-4 p-4 rounded-xl bg-eg-mid/10 border border-eg-vivid/20 hover:border-eg-vivid/50 transition-colors group cursor-pointer text-left"
+      >
+        <div className="flex items-center gap-3">
+          <span className="text-2xl">📊</span>
+          <div>
+            <p className="text-sm text-t1 font-semibold group-hover:text-eg-vivid transition-colors">Weekly Briefing</p>
+            <p className="text-[11px] text-t4">Zambia news, market trends, and opportunities — with live sources</p>
+          </div>
+        </div>
+      </button>
+
       <div className="grid grid-cols-2 gap-2 w-full">
         {starters.map((s) => (
           <button

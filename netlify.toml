@@ -3,6 +3,9 @@
   publish = "dist"
   functions = "netlify/functions"
 
+[functions."briefing"]
+  schedule = "0 5 * * 1"
+
 [dev]
   command = "npm run dev"
   targetPort = 5173
