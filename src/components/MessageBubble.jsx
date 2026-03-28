@@ -5,6 +5,7 @@ import { AGENTS } from '../agents/definitions';
 
 export default function MessageBubble({ message }) {
   const isUser = message.role === 'user';
+  const isError = message.isError || (!isUser && message.content?.startsWith('Error from '));
   const contentRef = useRef(null);
 
   const handleExport = async (format) => {
@@ -73,7 +74,7 @@ export default function MessageBubble({ message }) {
         className={`max-w-[75%] rounded-2xl px-4 py-3 ${
           isUser
             ? 'bg-eg-mid text-white rounded-br-md'
-            : message.isError
+            : isError
             ? 'bg-red-500/10 text-red-600 rounded-bl-md'
             : 'bg-s2 text-t2 rounded-bl-md border border-s4/30'
         }`}
@@ -109,7 +110,7 @@ export default function MessageBubble({ message }) {
         </div>
 
         {/* Export buttons */}
-        {!isUser && !message.isError && message.content && (
+        {!isUser && !isError && message.content && (
           <div className="flex items-center gap-2 mt-3 pt-2 border-t border-s4/20">
             <button
               onClick={() => handleExport('pdf')}
