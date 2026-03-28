@@ -33,6 +33,7 @@ function App() {
       <Sidebar
         activeAgent={activeAgent}
         activeChatId={chatId}
+        messageCount={messages.length}
         onNewChat={newChat}
         onLoadChat={loadChat}
         onDeleteChat={deleteCurrentChat}

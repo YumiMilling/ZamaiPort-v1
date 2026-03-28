@@ -4,7 +4,7 @@ import * as storage from '../utils/storage';
 
 const agents = getAllAgents();
 
-export default function Sidebar({ activeAgent, activeChatId, onNewChat, onLoadChat, onDeleteChat }) {
+export default function Sidebar({ activeAgent, activeChatId, messageCount, onNewChat, onLoadChat, onDeleteChat }) {
   const [projects, setProjects] = useState([]);
   const [chats, setChats] = useState([]);
   const [expandedProjects, setExpandedProjects] = useState({});
@@ -17,7 +17,7 @@ export default function Sidebar({ activeAgent, activeChatId, onNewChat, onLoadCh
     setChats(storage.getChats());
   }, []);
 
-  useEffect(() => { refresh(); }, [refresh, activeChatId]);
+  useEffect(() => { refresh(); }, [refresh, activeChatId, messageCount]);
 
   const handleNewProject = () => {
     const name = prompt('Project name:');

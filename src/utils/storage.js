@@ -114,6 +114,14 @@ export function setActiveChatId(id) {
 export function generateTitle(messages) {
   const firstUser = messages.find((m) => m.role === 'user');
   if (!firstUser) return 'New Chat';
-  const text = firstUser.content || '';
-  return text.length > 50 ? text.slice(0, 50) + '...' : text || 'New Chat';
+  let text = firstUser.content || '';
+
+  // If text is very short and has attachments, include file names
+  if (text.length < 15 && firstUser.attachments?.length > 0) {
+    const files = firstUser.attachments.map((a) => a.name).join(', ');
+    text = text ? `${text} — ${files}` : files;
+  }
+
+  if (!text) return 'New Chat';
+  return text.length > 55 ? text.slice(0, 55) + '...' : text;
 }

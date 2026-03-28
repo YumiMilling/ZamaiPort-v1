@@ -2,32 +2,74 @@ import { AGENTS, BRIDGE_SYSTEM_PROMPT } from './definitions';
 import { detectGitHubRefs, fetchRepoContext } from './github';
 
 const API_URL = '/.netlify/functions/chat';
+const MAX_RETRIES = 3;
+const RETRY_DELAYS = [2000, 4000, 8000];
+
+function isRetryable(status) {
+  return status === 502 || status === 503 || status === 504 || status === 429;
+}
+
+function sleep(ms, signal) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(resolve, ms);
+    signal?.addEventListener('abort', () => { clearTimeout(timer); reject(new DOMException('Aborted', 'AbortError')); }, { once: true });
+  });
+}
 
 async function callAPI(system, messages, maxTokens = 1024, signal) {
-  const res = await fetch(API_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ system, messages, max_tokens: maxTokens }),
-    signal,
-  });
+  let lastError;
 
-  const text = await res.text();
-  let data;
-  try {
-    data = JSON.parse(text);
-  } catch {
-    throw new Error(
-      res.ok
-        ? 'Invalid response from server (not JSON)'
-        : `Server returned ${res.status}: unable to reach API`
-    );
+  for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+    if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+
+    try {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ system, messages, max_tokens: maxTokens }),
+        signal,
+      });
+
+      const text = await res.text();
+      let data;
+      try {
+        data = JSON.parse(text);
+      } catch {
+        const err = new Error(
+          res.ok
+            ? 'Invalid response from server (not JSON)'
+            : `Server returned ${res.status}: unable to reach API`
+        );
+        err.status = res.status;
+        throw err;
+      }
+
+      if (!res.ok) {
+        const err = new Error(data.error || `API request failed (${res.status})`);
+        err.status = res.status;
+        throw err;
+      }
+
+      return data.content?.[0]?.text || '';
+    } catch (err) {
+      if (err.name === 'AbortError') throw err;
+
+      lastError = err;
+      const shouldRetry = attempt < MAX_RETRIES && (
+        err.name === 'TypeError' || // Network error (offline, DNS, etc.)
+        isRetryable(err.status)
+      );
+
+      if (shouldRetry) {
+        await sleep(RETRY_DELAYS[attempt], signal);
+        continue;
+      }
+
+      throw err;
+    }
   }
 
-  if (!res.ok) {
-    throw new Error(data.error || `API request failed (${res.status})`);
-  }
-
-  return data.content?.[0]?.text || '';
+  throw lastError;
 }
 
 /**
