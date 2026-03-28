@@ -7,7 +7,7 @@ import ThemeToggle from './components/ThemeToggle';
 import { useChat } from './hooks/useChat';
 
 function App() {
-  const { messages, isLoading, activeAgent, pipelineStatus, sendMessage, clearChat, queueLength } = useChat();
+  const { messages, isLoading, activeAgent, pipelineStatus, sendMessage, clearChat, stopOutput, queueLength } = useChat();
   const scrollRef = useRef(null);
   const lastMsgRef = useRef(null);
   const prevMsgCount = useRef(0);
@@ -73,7 +73,7 @@ function App() {
           )}
         </div>
 
-        <ChatInput onSend={sendMessage} isLoading={isLoading} queueLength={queueLength} />
+        <ChatInput onSend={sendMessage} onStop={stopOutput} isLoading={isLoading} queueLength={queueLength} />
       </main>
     </div>
   );

@@ -98,6 +98,27 @@ export default function MessageBubble({ message }) {
           </div>
         )}
 
+        {/* Attachments */}
+        {isUser && message.attachments && message.attachments.length > 0 && (
+          <div className="flex flex-wrap gap-2 mb-2">
+            {message.attachments.map((a, idx) => (
+              <div key={idx}>
+                {a.fileType === 'image' && a.preview ? (
+                  <img src={a.preview} alt={a.name} className="max-w-[200px] max-h-[150px] rounded-lg object-cover" />
+                ) : (
+                  <span className="inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded bg-white/15">
+                    <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      <polyline points="14 2 14 8 20 8" />
+                    </svg>
+                    {a.name}
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+
         {/* Message content */}
         <div ref={contentRef} className="text-sm leading-relaxed break-words zamai-prose">
           {isUser ? (

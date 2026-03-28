@@ -9,13 +9,19 @@ export function useChat() {
   const [queue, setQueue] = useState([]);
   const historyRef = useRef([]);
   const processingRef = useRef(false);
+  const abortRef = useRef(null);
 
-  const processMessage = useCallback(async (text) => {
+  const processMessage = useCallback(async (text, attachments = []) => {
     setIsLoading(true);
     setPipelineStatus(null);
 
+    const controller = new AbortController();
+    abortRef.current = controller;
+
     try {
-      const routing = await routeMessage(text);
+      const routing = await routeMessage(text, controller.signal);
+
+      if (controller.signal.aborted) return;
 
       setPipelineStatus({
         pipeline: routing.pipeline,
@@ -23,6 +29,15 @@ export function useChat() {
         current: 0,
         agentOutputs: {},
       });
+
+      // Build content blocks for first agent
+      let contentBlocks = null;
+      if (attachments.length > 0) {
+        contentBlocks = [
+          ...attachments.map((a) => a.contentBlock),
+          { type: 'text', text },
+        ];
+      }
 
       const finalOutput = await executePipeline(
         routing.pipeline,
@@ -40,11 +55,13 @@ export function useChat() {
                 : prev
             );
           },
-          onError: () => {
-            setActiveAgent(null);
-          },
-        }
+          onError: () => setActiveAgent(null),
+        },
+        contentBlocks,
+        controller.signal
       );
+
+      if (controller.signal.aborted) return;
 
       const assistantMsg = {
         role: 'assistant',
@@ -56,12 +73,30 @@ export function useChat() {
 
       setMessages((prev) => [...prev, assistantMsg]);
 
+      // Store text-only in history (no base64 images)
+      const historyContent = attachments.length > 0
+        ? `${text}\n\n[Attached: ${attachments.map((a) => a.name).join(', ')}]`
+        : text;
+
       historyRef.current = [
         ...historyRef.current,
-        { role: 'user', content: text },
+        { role: 'user', content: historyContent },
         { role: 'assistant', content: finalOutput },
       ].slice(-20);
     } catch (err) {
+      if (err.name === 'AbortError' || controller.signal.aborted) {
+        setMessages((prev) => [
+          ...prev,
+          {
+            role: 'assistant',
+            content: 'Stopped.',
+            timestamp: Date.now(),
+            pipeline: [],
+            isError: false,
+          },
+        ]);
+        return;
+      }
       setMessages((prev) => [
         ...prev,
         {
@@ -73,6 +108,7 @@ export function useChat() {
         },
       ]);
     } finally {
+      abortRef.current = null;
       setIsLoading(false);
       setActiveAgent(null);
       setPipelineStatus(null);
@@ -87,29 +123,39 @@ export function useChat() {
     const next = queue[0];
     setQueue((q) => q.slice(1));
 
-    processMessage(next).finally(() => {
+    processMessage(next.text, next.attachments).finally(() => {
       processingRef.current = false;
     });
   }, [queue, isLoading, processMessage]);
 
-  const sendMessage = useCallback((text) => {
-    const userMsg = { role: 'user', content: text, timestamp: Date.now() };
+  const sendMessage = useCallback((text, attachments = []) => {
+    const userMsg = {
+      role: 'user',
+      content: text,
+      timestamp: Date.now(),
+      attachments: attachments.map((a) => ({
+        name: a.name,
+        fileType: a.fileType,
+        preview: a.preview,
+      })),
+    };
     setMessages((prev) => [...prev, userMsg]);
+    setQueue((q) => [...q, { text, attachments }]);
+  }, []);
 
-    if (processingRef.current) {
-      // Queue it — will be processed after current finishes
-      setQueue((q) => [...q, text]);
-    } else {
-      setQueue((q) => [...q, text]);
+  const stopOutput = useCallback(() => {
+    if (abortRef.current) {
+      abortRef.current.abort();
     }
   }, []);
 
   const clearChat = useCallback(() => {
+    if (abortRef.current) abortRef.current.abort();
     setMessages([]);
     setQueue([]);
     historyRef.current = [];
     setPipelineStatus(null);
   }, []);
 
-  return { messages, isLoading, activeAgent, pipelineStatus, sendMessage, clearChat, queueLength: queue.length };
+  return { messages, isLoading, activeAgent, pipelineStatus, sendMessage, clearChat, stopOutput, queueLength: queue.length };
 }
