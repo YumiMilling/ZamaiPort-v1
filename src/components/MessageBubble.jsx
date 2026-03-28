@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { AGENTS } from '../agents/definitions';
-import { sendEmail } from '../agents/google';
+import { sendEmail, searchContacts } from '../agents/google';
 
 export default function MessageBubble({ message }) {
   const isUser = message.role === 'user';
@@ -237,12 +237,41 @@ function SendEmailButton({ content }) {
   const [subject, setSubject] = useState('');
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [suggestions, setSuggestions] = useState([]);
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const searchTimeout = useState(null);
+
+  const handleToChange = (e) => {
+    const val = e.target.value;
+    setTo(val);
+
+    // Debounced contact search
+    if (searchTimeout[0]) clearTimeout(searchTimeout[0]);
+    if (val.length >= 2 && !val.includes('@') || (val.includes('@') && val.indexOf('@') > val.length - 4)) {
+      searchTimeout[0] = setTimeout(async () => {
+        try {
+          const results = await searchContacts(val);
+          setSuggestions(results);
+          setShowSuggestions(results.length > 0);
+        } catch {
+          setSuggestions([]);
+        }
+      }, 300);
+    } else {
+      setSuggestions([]);
+      setShowSuggestions(false);
+    }
+  };
+
+  const selectContact = (contact) => {
+    setTo(contact.email);
+    setShowSuggestions(false);
+  };
 
   const handleSend = async () => {
     if (!to || !subject) return;
     setSending(true);
     try {
-      // Convert markdown content to simple HTML
       const htmlBody = content
         .replace(/^### (.*$)/gm, '<h3>$1</h3>')
         .replace(/^## (.*$)/gm, '<h2>$1</h2>')
@@ -253,7 +282,7 @@ function SendEmailButton({ content }) {
 
       await sendEmail(to, subject, htmlBody);
       setSent(true);
-      setTimeout(() => { setSent(false); setShowForm(false); }, 2000);
+      setTimeout(() => { setSent(false); setShowForm(false); setTo(''); setSubject(''); }, 2000);
     } catch {
       alert('Failed to send email. Check the console for details.');
     } finally {
@@ -283,15 +312,33 @@ function SendEmailButton({ content }) {
         Send Email
       </button>
       {showForm && (
-        <div className="absolute bottom-8 left-0 z-50 bg-s2 border border-s4/50 rounded-xl shadow-lg p-3 min-w-[280px]">
+        <div className="absolute bottom-8 left-0 z-50 bg-s2 border border-s4/50 rounded-xl shadow-lg p-3 min-w-[300px]">
           <p className="text-[10px] uppercase tracking-widest text-t4 mb-2">Send as email from chris@zamai.pro</p>
-          <input
-            type="email"
-            placeholder="To (email address)"
-            value={to}
-            onChange={(e) => setTo(e.target.value)}
-            className="w-full text-xs bg-s3 text-t1 rounded-lg px-3 py-2 mb-2 border border-s4/50 focus:border-eg-vivid focus:outline-none placeholder:text-t4"
-          />
+          <div className="relative mb-2">
+            <input
+              type="text"
+              placeholder="To (type name or email)"
+              value={to}
+              onChange={handleToChange}
+              onFocus={() => suggestions.length > 0 && setShowSuggestions(true)}
+              onBlur={() => setTimeout(() => setShowSuggestions(false), 200)}
+              className="w-full text-xs bg-s3 text-t1 rounded-lg px-3 py-2 border border-s4/50 focus:border-eg-vivid focus:outline-none placeholder:text-t4"
+            />
+            {showSuggestions && (
+              <div className="absolute top-full left-0 right-0 mt-1 bg-s2 border border-s4/50 rounded-lg shadow-lg max-h-[160px] overflow-y-auto z-50">
+                {suggestions.map((c, i) => (
+                  <button
+                    key={i}
+                    onMouseDown={() => selectContact(c)}
+                    className="w-full text-left px-3 py-2 hover:bg-s3 cursor-pointer transition-colors"
+                  >
+                    <p className="text-xs text-t1 font-medium">{c.name || c.email}</p>
+                    <p className="text-[10px] text-t4">{c.email}{c.org ? ` · ${c.org}` : ''}</p>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
           <input
             type="text"
             placeholder="Subject"

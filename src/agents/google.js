@@ -1,5 +1,6 @@
 const GMAIL_API = '/.netlify/functions/gmail';
 const DRIVE_API = '/.netlify/functions/gdrive';
+const CONTACTS_API = '/.netlify/functions/contacts';
 
 // --- Gmail ---
 
@@ -96,4 +97,28 @@ export function detectDriveRequest(message) {
 
 export function detectSaveToDrive(message) {
   return /\b(save|store|upload|put)\b.*\b(drive|docs|document)\b/i.test(message);
+}
+
+// --- Contacts ---
+
+export async function searchContacts(query) {
+  const res = await fetch(CONTACTS_API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'search', query }),
+  });
+  const data = await res.json();
+  if (data.error) return [];
+  return data.contacts || [];
+}
+
+export async function listAllContacts() {
+  const res = await fetch(CONTACTS_API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'list', pageSize: 100 }),
+  });
+  const data = await res.json();
+  if (data.error) return [];
+  return data.contacts || [];
 }
