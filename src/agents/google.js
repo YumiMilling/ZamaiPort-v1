@@ -28,7 +28,10 @@ export async function sendEmail(to, subject, body) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ action: 'send', to, subject, body }),
   });
-  return res.json();
+  const data = await res.json();
+  if (data.error) throw new Error(data.error);
+  if (!data.success) throw new Error('Failed to send email');
+  return data;
 }
 
 // --- Drive ---

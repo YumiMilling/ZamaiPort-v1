@@ -1,21 +1,16 @@
-const { GoogleAuth } = require('google-auth-library');
+const { JWT } = require('google-auth-library');
 
 const GMAIL_API = 'https://gmail.googleapis.com/gmail/v1/users/me';
 const USER_EMAIL = 'chris@zamai.pro';
 
-let cachedAuth = null;
-
 async function getAccessToken() {
-  if (!cachedAuth) {
-    const credentials = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT);
-    const auth = new GoogleAuth({
-      credentials,
-      scopes: ['https://www.googleapis.com/auth/gmail.send', 'https://www.googleapis.com/auth/gmail.readonly'],
-      clientOptions: { subject: USER_EMAIL },
-    });
-    cachedAuth = auth;
-  }
-  const client = await cachedAuth.getClient();
+  const credentials = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT);
+  const client = new JWT({
+    email: credentials.client_email,
+    key: credentials.private_key,
+    scopes: ['https://www.googleapis.com/auth/gmail.send', 'https://www.googleapis.com/auth/gmail.readonly'],
+    subject: USER_EMAIL,
+  });
   const { token } = await client.getAccessToken();
   return token;
 }

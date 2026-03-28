@@ -1,21 +1,16 @@
-const { GoogleAuth } = require('google-auth-library');
+const { JWT } = require('google-auth-library');
 
 const DRIVE_API = 'https://www.googleapis.com/drive/v3';
 const USER_EMAIL = 'chris@zamai.pro';
 
-let cachedAuth = null;
-
 async function getAccessToken() {
-  if (!cachedAuth) {
-    const credentials = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT);
-    const auth = new GoogleAuth({
-      credentials,
-      scopes: ['https://www.googleapis.com/auth/drive'],
-      clientOptions: { subject: USER_EMAIL },
-    });
-    cachedAuth = auth;
-  }
-  const client = await cachedAuth.getClient();
+  const credentials = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT);
+  const client = new JWT({
+    email: credentials.client_email,
+    key: credentials.private_key,
+    scopes: ['https://www.googleapis.com/auth/drive'],
+    subject: USER_EMAIL,
+  });
   const { token } = await client.getAccessToken();
   return token;
 }
