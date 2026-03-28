@@ -7,21 +7,21 @@ import ThemeToggle from './components/ThemeToggle';
 import { useChat } from './hooks/useChat';
 
 function App() {
-  const { messages, isLoading, activeAgent, pipelineStatus, sendMessage, clearChat, stopOutput, queueLength } = useChat();
+  const {
+    chatId, messages, isLoading, activeAgent, pipelineStatus,
+    sendMessage, stopOutput, loadChat, newChat, deleteCurrentChat, queueLength,
+  } = useChat();
   const scrollRef = useRef(null);
   const lastMsgRef = useRef(null);
   const prevMsgCount = useRef(0);
 
-  // Scroll to the start of the new message so user can read from the top
   useEffect(() => {
     const count = messages.length;
     if (count > prevMsgCount.current && lastMsgRef.current && scrollRef.current) {
       const isUserMsg = messages[count - 1]?.role === 'user';
       if (isUserMsg) {
-        // For user messages, scroll to bottom so they see their own message
         scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
       } else {
-        // For assistant messages, scroll to the top of the response
         lastMsgRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
@@ -30,11 +30,15 @@ function App() {
 
   return (
     <div className="flex h-screen bg-base">
-      <Sidebar activeAgent={activeAgent} onNewChat={clearChat} />
+      <Sidebar
+        activeAgent={activeAgent}
+        activeChatId={chatId}
+        onNewChat={newChat}
+        onLoadChat={loadChat}
+        onDeleteChat={deleteCurrentChat}
+      />
 
-      {/* Main chat area */}
       <main className="flex-1 flex flex-col min-w-0">
-        {/* Header */}
         <header className="flex items-center justify-between px-6 py-3 border-b border-s4/50 bg-s1/80 backdrop-blur-sm">
           <div>
             <h2 className="font-display text-sm font-semibold text-t1">Bridge</h2>
@@ -51,7 +55,6 @@ function App() {
           </div>
         </header>
 
-        {/* Messages */}
         <div ref={scrollRef} className="flex-1 overflow-y-auto px-6 py-6">
           {messages.length === 0 ? (
             <EmptyState onSend={sendMessage} />
