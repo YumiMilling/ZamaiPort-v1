@@ -64,13 +64,31 @@ async function listEmails(maxResults = 10, query = '') {
 }
 
 async function sendEmail(to, subject, body) {
+  const footer = `
+<br><br>
+<div style="border-top: 1px solid #D0CFCC; padding-top: 16px; margin-top: 24px; font-family: 'DM Sans', Arial, sans-serif; font-size: 13px; color: #6B6862;">
+  <p style="margin: 0 0 4px; font-family: 'Plus Jakarta Sans', Arial, sans-serif; font-weight: 700; font-size: 15px; color: #1A1918;">
+    Chris Lindinger
+  </p>
+  <p style="margin: 0 0 12px; color: #9A968F; font-size: 12px;">
+    Founder · Zamai Solutions
+  </p>
+  <p style="margin: 0; font-size: 12px;">
+    <a href="mailto:chris@zamai.pro" style="color: #14A0A3; text-decoration: none;">chris@zamai.pro</a><br>
+    <a href="https://zamai.pro" style="color: #14A0A3; text-decoration: none;">zamai.pro</a>
+  </p>
+  <p style="margin: 12px 0 0; font-size: 10px; color: #9A968F;">
+    Agriculture · Technology · Consultancy — Lusaka, Zambia
+  </p>
+</div>`;
+
   const raw = [
     `From: Chris Lindinger <${USER_EMAIL}>`,
     `To: ${to}`,
     `Subject: ${subject}`,
     'Content-Type: text/html; charset=utf-8',
     '',
-    body,
+    body + footer,
   ].join('\r\n');
 
   const encoded = Buffer.from(raw).toString('base64url');
