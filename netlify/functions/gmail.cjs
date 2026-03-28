@@ -4,7 +4,12 @@ const GMAIL_API = 'https://gmail.googleapis.com/gmail/v1/users/me';
 const USER_EMAIL = 'chris@zamai.pro';
 
 async function getAccessToken() {
-  const credentials = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT);
+  let raw = process.env.GOOGLE_SERVICE_ACCOUNT;
+  // Handle Netlify wrapping the value in extra quotes
+  if (raw.startsWith('"') || raw.startsWith("'")) {
+    raw = raw.slice(1, -1).replace(/\\n/g, '\n').replace(/\\"/g, '"');
+  }
+  const credentials = JSON.parse(raw);
   const client = new JWT({
     email: credentials.client_email,
     key: credentials.private_key,
