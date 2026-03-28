@@ -3,6 +3,7 @@ import Sidebar from './components/Sidebar';
 import MessageBubble from './components/MessageBubble';
 import PipelineBadge from './components/PipelineBadge';
 import ChatInput from './components/ChatInput';
+import ThemeToggle from './components/ThemeToggle';
 import { useChat } from './hooks/useChat';
 
 function App() {
@@ -28,12 +29,15 @@ function App() {
             <h2 className="font-display text-sm font-semibold text-t1">Bridge</h2>
             <p className="text-[11px] text-t4">Routes your request to the right agent(s)</p>
           </div>
-          {isLoading && activeAgent && (
-            <div className="flex items-center gap-2 text-xs text-t3">
-              <div className="w-1.5 h-1.5 rounded-full animate-pulse bg-eg-vivid" />
-              Processing...
-            </div>
-          )}
+          <div className="flex items-center gap-2">
+            {isLoading && activeAgent && (
+              <div className="flex items-center gap-2 text-xs text-t3">
+                <div className="w-1.5 h-1.5 rounded-full animate-pulse bg-eg-vivid" />
+                Processing...
+              </div>
+            )}
+            <ThemeToggle />
+          </div>
         </header>
 
         {/* Messages */}

@@ -9,12 +9,22 @@ async function callAPI(system, messages, maxTokens = 1024) {
     body: JSON.stringify({ system, messages, max_tokens: maxTokens }),
   });
 
-  if (!res.ok) {
-    const err = await res.json();
-    throw new Error(err.error || 'API request failed');
+  const text = await res.text();
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    throw new Error(
+      res.ok
+        ? 'Invalid response from server (not JSON)'
+        : `Server returned ${res.status}: unable to reach API`
+    );
   }
 
-  const data = await res.json();
+  if (!res.ok) {
+    throw new Error(data.error || `API request failed (${res.status})`);
+  }
+
   return data.content?.[0]?.text || '';
 }
 

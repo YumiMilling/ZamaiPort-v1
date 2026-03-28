@@ -8,9 +8,9 @@ export default function MessageBubble({ message }) {
       <div
         className={`max-w-[75%] rounded-2xl px-4 py-3 ${
           isUser
-            ? 'bg-eg-mid text-t1 rounded-br-md'
+            ? 'bg-eg-mid text-white rounded-br-md'
             : message.isError
-            ? 'bg-red-900/30 text-red-300 rounded-bl-md'
+            ? 'bg-red-500/10 text-red-600 rounded-bl-md'
             : 'bg-s2 text-t2 rounded-bl-md border border-s4/30'
         }`}
       >

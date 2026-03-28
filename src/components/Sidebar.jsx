@@ -17,7 +17,7 @@ export default function Sidebar({ activeAgent, onNewChat }) {
       <div className="p-3">
         <button
           onClick={onNewChat}
-          className="w-full py-2.5 px-4 rounded-lg bg-eg-mid hover:bg-eg-bright text-t1 text-sm font-medium transition-colors cursor-pointer"
+          className="w-full py-2.5 px-4 rounded-lg bg-eg-mid hover:bg-eg-bright text-white text-sm font-medium transition-colors cursor-pointer"
         >
           + New Chat
         </button>

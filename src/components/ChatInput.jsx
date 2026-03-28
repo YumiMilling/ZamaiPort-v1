@@ -45,7 +45,7 @@ export default function ChatInput({ onSend, isLoading }) {
         <button
           type="submit"
           disabled={isLoading || !text.trim()}
-          className="shrink-0 w-10 h-10 rounded-xl bg-eg-mid hover:bg-eg-bright disabled:opacity-30 disabled:cursor-not-allowed text-t1 flex items-center justify-center transition-colors cursor-pointer"
+          className="shrink-0 w-10 h-10 rounded-xl bg-eg-mid hover:bg-eg-bright disabled:opacity-30 disabled:cursor-not-allowed text-white flex items-center justify-center transition-colors cursor-pointer"
         >
           {isLoading ? (
             <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none">

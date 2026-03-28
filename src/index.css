@@ -1,31 +1,74 @@
 @import "tailwindcss";
 
-@theme {
+:root {
   /* Zamai Evergreen */
-  --color-eg: #073233;
-  --color-eg-mid: #0A4A4B;
-  --color-eg-bright: #0F7274;
-  --color-eg-vivid: #14A0A3;
-  --color-eg-glow: #19C8CC;
+  --eg: #073233;
+  --eg-mid: #0A4A4B;
+  --eg-bright: #0F7274;
+  --eg-vivid: #14A0A3;
+  --eg-glow: #19C8CC;
 
   /* Zamai Copper */
-  --color-cu: #8F5A22;
-  --color-cu-mid: #A86B2A;
-  --color-cu-light: #C8842F;
-  --color-cu-glow: #E8AE68;
+  --cu: #8F5A22;
+  --cu-mid: #A86B2A;
+  --cu-light: #C8842F;
+  --cu-glow: #E8AE68;
+
+  /* Surfaces — Light mode (default) */
+  --base: #FAFAF8;
+  --s1: #F2F1EF;
+  --s2: #E8E7E4;
+  --s3: #DDDCD9;
+  --s4: #D0CFCC;
+
+  /* Text — Light mode (default) */
+  --t1: #1A1918;
+  --t2: #3D3B38;
+  --t3: #6B6862;
+  --t4: #9A968F;
+}
+
+.dark {
+  /* Surfaces — Dark mode */
+  --base: #0C0B0A;
+  --s1: #141312;
+  --s2: #1C1B19;
+  --s3: #242320;
+  --s4: #2E2D29;
+
+  /* Text — Dark mode */
+  --t1: #F2EDE6;
+  --t2: #C4BFB7;
+  --t3: #8A857D;
+  --t4: #5A5652;
+}
+
+@theme {
+  /* Zamai Evergreen */
+  --color-eg: var(--eg);
+  --color-eg-mid: var(--eg-mid);
+  --color-eg-bright: var(--eg-bright);
+  --color-eg-vivid: var(--eg-vivid);
+  --color-eg-glow: var(--eg-glow);
+
+  /* Zamai Copper */
+  --color-cu: var(--cu);
+  --color-cu-mid: var(--cu-mid);
+  --color-cu-light: var(--cu-light);
+  --color-cu-glow: var(--cu-glow);
 
   /* Surfaces */
-  --color-base: #0C0B0A;
-  --color-s1: #141312;
-  --color-s2: #1C1B19;
-  --color-s3: #242320;
-  --color-s4: #2E2D29;
+  --color-base: var(--base);
+  --color-s1: var(--s1);
+  --color-s2: var(--s2);
+  --color-s3: var(--s3);
+  --color-s4: var(--s4);
 
   /* Text */
-  --color-t1: #F2EDE6;
-  --color-t2: #C4BFB7;
-  --color-t3: #8A857D;
-  --color-t4: #5A5652;
+  --color-t1: var(--t1);
+  --color-t2: var(--t2);
+  --color-t3: var(--t3);
+  --color-t4: var(--t4);
 
   /* Fonts */
   --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
@@ -40,14 +83,14 @@ body {
 
 /* Scrollbar */
 ::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--color-s1); }
-::-webkit-scrollbar-thumb { background: var(--color-s4); border-radius: 3px; }
+::-webkit-scrollbar-track { background: var(--s1); }
+::-webkit-scrollbar-thumb { background: var(--s4); border-radius: 3px; }
 
 /* Agent colors */
-.agent-scout { --agent: var(--color-eg-vivid); }
-.agent-pen { --agent: var(--color-cu-glow); }
+.agent-scout { --agent: var(--eg-vivid); }
+.agent-pen { --agent: var(--cu-glow); }
 .agent-forge { --agent: #A78BFA; }
 .agent-helm { --agent: #60A5FA; }
 .agent-lens { --agent: #34D399; }
 .agent-gate { --agent: #F472B6; }
-.agent-bridge { --agent: var(--color-eg-glow); }
+.agent-bridge { --agent: var(--eg-glow); }
