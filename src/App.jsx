@@ -4,12 +4,13 @@ import MessageBubble from './components/MessageBubble';
 import PipelineBadge from './components/PipelineBadge';
 import ChatInput from './components/ChatInput';
 import ThemeToggle from './components/ThemeToggle';
+import ModelSelector from './components/ModelSelector';
 import { useChat } from './hooks/useChat';
 
 function App() {
   const {
-    chatId, messages, isLoading, activeAgent, pipelineStatus,
-    sendMessage, stopOutput, loadChat, newChat, deleteCurrentChat, queueLength,
+    chatId, messages, isLoading, activeAgent, pipelineStatus, model,
+    sendMessage, stopOutput, loadChat, newChat, deleteCurrentChat, changeModel, queueLength,
   } = useChat();
   const scrollRef = useRef(null);
   const lastMsgRef = useRef(null);
@@ -52,6 +53,7 @@ function App() {
                 Processing...
               </div>
             )}
+            <ModelSelector model={model} onChange={changeModel} />
             <ThemeToggle />
           </div>
         </header>

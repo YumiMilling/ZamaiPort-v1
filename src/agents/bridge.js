@@ -16,7 +16,7 @@ function sleep(ms, signal) {
   });
 }
 
-async function callAPI(system, messages, maxTokens = 1024, signal) {
+async function callAPI(system, messages, maxTokens = 1024, signal, model) {
   let lastError;
 
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
@@ -26,7 +26,7 @@ async function callAPI(system, messages, maxTokens = 1024, signal) {
       const res = await fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ system, messages, max_tokens: maxTokens }),
+        body: JSON.stringify({ system, messages, max_tokens: maxTokens, model }),
         signal,
       });
 
@@ -75,11 +75,12 @@ async function callAPI(system, messages, maxTokens = 1024, signal) {
 /**
  * Route a user message through Bridge to determine which agents to use.
  */
-export async function routeMessage(userMessage, signal) {
+export async function routeMessage(userMessage, signal, model) {
   try {
+    // Bridge routing always uses haiku for speed — the selected model is for agents
     const text = await callAPI(BRIDGE_SYSTEM_PROMPT, [
       { role: 'user', content: userMessage },
-    ], 256, signal);
+    ], 256, signal, 'claude-haiku-4-5-20251001');
 
     const jsonMatch = text.match(/\{[\s\S]*\}/);
     if (!jsonMatch) {
@@ -106,7 +107,7 @@ export async function routeMessage(userMessage, signal) {
  * contentBlocks: optional Anthropic content array (for file attachments)
  * signal: optional AbortSignal
  */
-export async function executePipeline(pipeline, userMessage, conversationHistory = [], callbacks = {}, contentBlocks = null, signal) {
+export async function executePipeline(pipeline, userMessage, conversationHistory = [], callbacks = {}, contentBlocks = null, signal, model) {
   const { onAgentStart, onAgentComplete, onError } = callbacks;
   let currentInput = userMessage;
   let finalOutput = '';
@@ -172,7 +173,7 @@ export async function executePipeline(pipeline, userMessage, conversationHistory
     }
 
     try {
-      const output = await callAPI(agent.systemPrompt, messages, 2048, signal);
+      const output = await callAPI(agent.systemPrompt, messages, 2048, signal, model);
       finalOutput = output;
       currentInput = output;
       onAgentComplete?.(agentId, output, i, pipeline.length);

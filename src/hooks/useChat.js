@@ -12,6 +12,7 @@ export function useChat() {
   const [activeAgent, setActiveAgent] = useState(null);
   const [pipelineStatus, setPipelineStatus] = useState(null);
   const [queue, setQueue] = useState([]);
+  const [model, setModel] = useState(() => localStorage.getItem('zamai-model') || 'claude-sonnet-4-20250514');
   const historyRef = useRef([]);
   const processingRef = useRef(false);
   const abortRef = useRef(null);
@@ -53,7 +54,7 @@ export function useChat() {
     abortRef.current = controller;
 
     try {
-      const routing = await routeMessage(text, controller.signal);
+      const routing = await routeMessage(text, controller.signal, model);
       if (controller.signal.aborted) return;
 
       setPipelineStatus({
@@ -90,7 +91,8 @@ export function useChat() {
           onError: () => setActiveAgent(null),
         },
         contentBlocks,
-        controller.signal
+        controller.signal,
+        model
       );
 
       if (controller.signal.aborted) return;
@@ -126,7 +128,7 @@ export function useChat() {
       setActiveAgent(null);
       setPipelineStatus(null);
     }
-  }, []);
+  }, [model]);
 
   // Process queue
   useEffect(() => {
@@ -186,17 +188,24 @@ export function useChat() {
     setPipelineStatus(null);
   }, [chatId]);
 
+  const changeModel = useCallback((newModel) => {
+    setModel(newModel);
+    localStorage.setItem('zamai-model', newModel);
+  }, []);
+
   return {
     chatId,
     messages,
     isLoading,
     activeAgent,
     pipelineStatus,
+    model,
     sendMessage,
     stopOutput,
     loadChat,
     newChat,
     deleteCurrentChat,
+    changeModel,
     queueLength: queue.length,
   };
 }
