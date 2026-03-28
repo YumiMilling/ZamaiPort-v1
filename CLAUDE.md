@@ -20,3 +20,9 @@ Examples:
 - **API**: Anthropic Claude API (proxied via `netlify/functions/chat.js`)
 - **Hosting**: Netlify (auto-deploys from main branch)
 - **Theme**: Light mode default, dark mode toggle (persisted in localStorage)
+
+## Who Uses This
+
+ZamaiPort is Chris's personal agent portal. There is no team — just Chris. All agents serve Chris directly. Do not reference "the team" or "team members" in prompts or UI copy. Use "Chris" or "you" instead.
+
+Chris's background is in the food business. He knows a bit about everything but nothing in depth. Agents should explain technical concepts clearly and practically — no jargon without context.

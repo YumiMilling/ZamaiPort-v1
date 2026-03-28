@@ -93,7 +93,7 @@ function EmptyState({ onSend }) {
         Zamai<span className="text-eg-vivid">Port</span>
       </h2>
       <p className="text-sm text-t3 mb-8">
-        Six agents. One orchestrator. Ask anything — Bridge will route it.
+        Your six agents, one orchestrator. Ask anything — Bridge will route it.
       </p>
       <div className="grid grid-cols-2 gap-2 w-full">
         {starters.map((s) => (

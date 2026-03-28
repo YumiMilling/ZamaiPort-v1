@@ -10,7 +10,7 @@ export default function Sidebar({ activeAgent, onNewChat }) {
         <h1 className="font-display text-xl font-bold text-t1 tracking-tight">
           Zamai<span className="text-eg-vivid">Port</span>
         </h1>
-        <p className="text-xs text-t4 mt-1">Internal Agent Platform</p>
+        <p className="text-xs text-t4 mt-1">Chris's Agent Portal</p>
       </div>
 
       {/* New chat */}
