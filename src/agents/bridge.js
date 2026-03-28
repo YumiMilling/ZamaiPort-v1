@@ -1,4 +1,5 @@
 import { AGENTS, BRIDGE_SYSTEM_PROMPT } from './definitions';
+import { detectGitHubRefs, fetchRepoContext } from './github';
 
 const API_URL = '/.netlify/functions/chat';
 
@@ -67,6 +68,18 @@ export async function executePipeline(pipeline, userMessage, conversationHistory
   let currentInput = userMessage;
   let finalOutput = '';
 
+  // Detect GitHub URLs and fetch repo context
+  let githubContext = '';
+  const githubRefs = detectGitHubRefs(userMessage);
+  if (githubRefs.length > 0) {
+    try {
+      const contexts = await Promise.all(githubRefs.map(fetchRepoContext));
+      githubContext = contexts.join('\n\n');
+    } catch {
+      // Continue without GitHub context if it fails
+    }
+  }
+
   for (let i = 0; i < pipeline.length; i++) {
     const agentId = pipeline[i];
     const agent = AGENTS[agentId];
@@ -90,6 +103,12 @@ export async function executePipeline(pipeline, userMessage, conversationHistory
     if (isChained) {
       prompt = `PREVIOUS AGENT OUTPUT:\n${currentInput}\n\nORIGINAL REQUEST:\n${userMessage}\n\nRefine, review, or build on the previous agent's output based on your role.`;
     }
+
+    // Inject GitHub context for the first agent
+    if (isFirst && githubContext) {
+      prompt = `${prompt}\n\n---\nGITHUB REPOSITORY CONTEXT (fetched automatically):\n${githubContext}`;
+    }
+
     messages.push({ role: 'user', content: prompt });
 
     try {

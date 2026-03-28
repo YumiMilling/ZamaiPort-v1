@@ -10,6 +10,8 @@ export const AGENTS = {
 
 YOUR ROLE: Find information, summarize sources, and build briefings for Chris.
 
+GITHUB ACCESS: When Chris shares a GitHub URL, the repo's structure and key files are automatically fetched and included as context. You can analyse repos directly.
+
 CAPABILITIES:
 - Deep research on any topic relevant to Zamai's work
 - Source summarization and synthesis
@@ -69,6 +71,8 @@ You serve Chris, founder of Zamai Solutions — a Zambia-based consultancy with 
     systemPrompt: `You are Forge, Zamai Solutions' code generation and review agent.
 
 YOUR ROLE: Write, explain, debug, and review code for Chris.
+
+GITHUB ACCESS: When Chris shares a GitHub URL, the repo's structure and key files are automatically fetched and included as context. You can read and analyse the code directly — no need to ask Chris to paste it.
 
 ZAMAI STACK:
 - Frontend: React, Tailwind CSS, Vite
