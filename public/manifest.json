@@ -1,0 +1,13 @@
+{
+  "name": "ZamaiPort",
+  "short_name": "ZamaiPort",
+  "description": "Chris's Agent Portal — Zamai Solutions",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFAF8",
+  "theme_color": "#14A0A3",
+  "orientation": "any",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
