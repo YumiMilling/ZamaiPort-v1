@@ -9,8 +9,8 @@ import { useChat } from './hooks/useChat';
 
 function LoginScreen() {
   return (
-    <div className="flex items-center justify-center h-screen bg-base">
-      <div className="text-center max-w-sm">
+    <div className="flex items-center justify-center h-screen bg-base px-6">
+      <div className="text-center max-w-sm w-full">
         <h1 className="font-display text-3xl font-bold text-t1 mb-2">
           Zamai<span className="text-eg-vivid">Port</span>
         </h1>
@@ -69,6 +69,7 @@ function AuthenticatedApp() {
   const scrollRef = useRef(null);
   const lastMsgRef = useRef(null);
   const prevMsgCount = useRef(0);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
     const count = messages.length;
@@ -83,26 +84,51 @@ function AuthenticatedApp() {
     prevMsgCount.current = count;
   }, [messages]);
 
+  // Close sidebar on mobile when navigating
+  const handleLoadChat = (id) => { loadChat(id); setSidebarOpen(false); };
+  const handleNewChat = (projectId) => { newChat(projectId); setSidebarOpen(false); };
+
   return (
-    <div className="flex h-screen bg-base">
-      <Sidebar
-        activeAgent={activeAgent}
-        activeChatId={chatId}
-        messageCount={messages.length}
-        onNewChat={newChat}
-        onLoadChat={loadChat}
-        onDeleteChat={deleteCurrentChat}
-      />
+    <div className="flex h-screen bg-base relative">
+      {/* Mobile overlay */}
+      {sidebarOpen && (
+        <div className="fixed inset-0 bg-black/40 z-30 lg:hidden" onClick={() => setSidebarOpen(false)} />
+      )}
+
+      {/* Sidebar — hidden on mobile, slide in when open */}
+      <div className={`fixed inset-y-0 left-0 z-40 w-64 transition-transform duration-200 lg:relative lg:translate-x-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+        <Sidebar
+          activeAgent={activeAgent}
+          activeChatId={chatId}
+          messageCount={messages.length}
+          onNewChat={handleNewChat}
+          onLoadChat={handleLoadChat}
+          onDeleteChat={deleteCurrentChat}
+        />
+      </div>
 
       <main className="flex-1 flex flex-col min-w-0">
-        <header className="flex items-center justify-between px-6 py-3 border-b border-s4/50 bg-s1/80 backdrop-blur-sm">
-          <div>
-            <h2 className="font-display text-sm font-semibold text-t1">Bridge</h2>
-            <p className="text-[11px] text-t4">Routes your request to the right agent(s)</p>
+        <header className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-s4/50 bg-s1/80 backdrop-blur-sm">
+          <div className="flex items-center gap-3">
+            {/* Hamburger menu — mobile only */}
+            <button
+              onClick={() => setSidebarOpen(!sidebarOpen)}
+              className="lg:hidden p-1 text-t3 hover:text-t1 cursor-pointer"
+            >
+              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </button>
+            <div>
+              <h2 className="font-display text-sm font-semibold text-t1">Bridge</h2>
+              <p className="text-[11px] text-t4 hidden sm:block">Routes your request to the right agent(s)</p>
+            </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 sm:gap-2">
             {isLoading && activeAgent && (
-              <div className="flex items-center gap-2 text-xs text-t3">
+              <div className="flex items-center gap-2 text-xs text-t3 hidden sm:flex">
                 <div className="w-1.5 h-1.5 rounded-full animate-pulse bg-eg-vivid" />
                 Processing...
               </div>
@@ -112,7 +138,7 @@ function AuthenticatedApp() {
           </div>
         </header>
 
-        <div ref={scrollRef} className="flex-1 overflow-y-auto px-6 py-6">
+        <div ref={scrollRef} className="flex-1 overflow-y-auto px-3 sm:px-6 py-4 sm:py-6">
           {messages.length === 0 ? (
             <EmptyState onSend={sendMessage} onBriefing={() => sendMessage(BRIEFING_PROMPT)} />
           ) : (
@@ -184,16 +210,16 @@ function EmptyState({ onSend, onBriefing }) {
   ];
 
   return (
-    <div className="flex flex-col items-center justify-center h-full max-w-lg mx-auto text-center">
-      <h2 className="font-display text-2xl font-bold text-t1 mb-2">
+    <div className="flex flex-col items-center justify-center h-full max-w-lg mx-auto text-center px-4">
+      <h2 className="font-display text-xl sm:text-2xl font-bold text-t1 mb-2">
         Zamai<span className="text-eg-vivid">Port</span>
       </h2>
-      <p className="text-sm text-t3 mb-8">
+      <p className="text-sm text-t3 mb-6 sm:mb-8">
         Your six agents, one orchestrator. Ask anything — Bridge will route it.
       </p>
 
       {/* Quick actions */}
-      <div className="grid grid-cols-2 gap-2 w-full mb-4">
+      <div className="grid grid-cols-2 gap-2 w-full mb-3 sm:mb-4">
         <button onClick={onBriefing} className="p-3 rounded-xl bg-eg-mid/10 border border-eg-vivid/20 hover:border-eg-vivid/50 transition-colors group cursor-pointer text-left">
           <p className="text-lg mb-1">📊</p>
           <p className="text-xs text-t1 font-semibold group-hover:text-eg-vivid transition-colors">Weekly Briefing</p>

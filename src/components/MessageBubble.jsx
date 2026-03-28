@@ -97,7 +97,7 @@ export default function MessageBubble({ message }) {
   return (
     <div className={`flex ${isUser ? 'justify-end' : 'justify-start'} mb-4 msg-appear`}>
       <div
-        className={`max-w-[75%] rounded-2xl px-4 py-3 ${
+        className={`max-w-[90%] sm:max-w-[75%] rounded-2xl px-3 sm:px-4 py-3 ${
           isUser
             ? 'bg-eg-mid text-white rounded-br-md'
             : isError
@@ -158,7 +158,7 @@ export default function MessageBubble({ message }) {
 
         {/* Export buttons */}
         {!isUser && !isError && message.content && (
-          <div className="flex items-center gap-2 mt-3 pt-2 border-t border-s4/20">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-3 pt-2 border-t border-s4/20">
             <button
               onClick={() => handleExport('pdf')}
               className="flex items-center gap-1 text-[10px] px-2 py-1 rounded bg-s3/50 hover:bg-s3 text-t3 hover:text-t1 transition-colors cursor-pointer"

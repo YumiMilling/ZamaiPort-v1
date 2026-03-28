@@ -75,7 +75,7 @@ export default function ChatInput({ onSend, onStop, isLoading, queueLength }) {
   const canSend = text.trim() || attachments.length > 0;
 
   return (
-    <form onSubmit={handleSubmit} className="border-t border-s4/50 bg-s1 p-4">
+    <form onSubmit={handleSubmit} className="border-t border-s4/50 bg-s1 p-2 sm:p-4">
       <div className="max-w-3xl mx-auto">
         {queueLength > 0 && (
           <div className="mb-2">
