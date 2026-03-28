@@ -35,20 +35,42 @@ export async function webSearch(query, count = 5) {
  * Extracts the core research intent and creates 1-2 targeted queries.
  */
 export function generateSearchQueries(message) {
-  // Clean up the message for search
   const cleaned = message
-    .replace(/https?:\/\/\S+/g, '') // Remove URLs
-    .replace(/[^\w\s.,?!-]/g, ' ')  // Remove special chars
+    .replace(/https?:\/\/\S+/g, '')
+    .replace(/[^\w\s.,?!-]/g, ' ')
     .trim();
 
   if (cleaned.length < 10) return [];
 
-  const queries = [cleaned.slice(0, 200)]; // Main query (truncated)
+  const queries = [cleaned.slice(0, 200)];
 
-  // If the message asks about Zambia specifically, add a Zambia-focused query
   if (!/zambi/i.test(cleaned)) {
     queries.push(`${cleaned.slice(0, 100)} Zambia`.trim());
   }
 
   return queries;
+}
+
+/**
+ * Check if a message is a briefing request.
+ */
+export function isBriefingRequest(message) {
+  return /weekly briefing|briefing for zamai/i.test(message);
+}
+
+/**
+ * Generate targeted search queries for the weekly briefing.
+ * More queries, more specific to Zamai's business areas.
+ */
+export function generateBriefingQueries() {
+  return [
+    'Zambia business news this week',
+    'Zambia agriculture policy latest news',
+    'agritech Africa investment funding latest',
+    'Zambia economy GDP trade latest',
+    'Zambia food industry regulations',
+    'AI technology consultancy Africa',
+    'Zambia government digital transformation',
+    'Southern Africa trade SADC news',
+  ];
 }

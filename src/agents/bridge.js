@@ -1,6 +1,6 @@
 import { AGENTS, BRIDGE_SYSTEM_PROMPT } from './definitions';
 import { detectGitHubRefs, fetchRepoContext } from './github';
-import { webSearch, generateSearchQueries } from './search';
+import { webSearch, generateSearchQueries, isBriefingRequest, generateBriefingQueries } from './search';
 
 const API_URL = '/.netlify/functions/chat';
 const MAX_RETRIES = 3;
@@ -112,6 +112,7 @@ export async function executePipeline(pipeline, userMessage, conversationHistory
   const { onAgentStart, onAgentComplete, onError } = callbacks;
   let currentInput = userMessage;
   let finalOutput = '';
+  let hasRevised = false;
 
   // Detect GitHub URLs and fetch repo context
   let githubContext = '';
@@ -130,9 +131,11 @@ export async function executePipeline(pipeline, userMessage, conversationHistory
   const researchAgents = ['scout', 'lens'];
   if (pipeline.some((id) => researchAgents.includes(id))) {
     try {
-      const queries = generateSearchQueries(userMessage);
+      const isBriefing = isBriefingRequest(userMessage);
+      const queries = isBriefing ? generateBriefingQueries() : generateSearchQueries(userMessage);
+      const count = isBriefing ? 8 : 5; // More results for briefings
       if (queries.length > 0) {
-        const results = await Promise.all(queries.map((q) => webSearch(q)));
+        const results = await Promise.all(queries.map((q) => webSearch(q, count)));
         searchContext = results.filter(Boolean).join('\n\n');
       }
     } catch {
@@ -197,6 +200,29 @@ export async function executePipeline(pipeline, userMessage, conversationHistory
 
     try {
       const output = await callAPI(agent.systemPrompt, messages, 2048, signal, model);
+
+      // Gate feedback loop: if Gate says REVISE, send feedback to previous agent (once only)
+      if (agentId === 'gate' && /VERDICT:\s*REVISE/i.test(output) && i > 0 && !hasRevised) {
+        hasRevised = true;
+        const prevAgentId = pipeline[i - 1];
+        const prevAgent = AGENTS[prevAgentId];
+        if (prevAgent) {
+          onAgentStart?.(prevAgentId, i, pipeline.length + 1);
+
+          const revisionPrompt = `Gate reviewed your output and said REVISE. Here is Gate's feedback:\n\n${output}\n\nHere is your original output that was reviewed:\n\n${currentInput}\n\nPlease fix ALL the issues Gate identified. Use the actual source URLs from the search results. Do not use placeholder "[link]" text. Output the corrected version only.`;
+
+          const revisedOutput = await callAPI(prevAgent.systemPrompt, [
+            ...messages.slice(0, -1),
+            { role: 'user', content: revisionPrompt },
+          ], 2048, signal, model);
+
+          finalOutput = revisedOutput;
+          currentInput = revisedOutput;
+          onAgentComplete?.(prevAgentId, revisedOutput, i, pipeline.length + 1);
+          continue;
+        }
+      }
+
       finalOutput = output;
       currentInput = output;
       onAgentComplete?.(agentId, output, i, pipeline.length);

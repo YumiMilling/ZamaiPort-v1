@@ -85,20 +85,41 @@ function App() {
   );
 }
 
-const BRIEFING_PROMPT = `Generate my weekly briefing. Search for and analyse:
-1. Zambia business and economic news from the past week
-2. Agriculture, food, and agritech developments in Zambia and Africa
-3. Government policy changes affecting business in Zambia
+const BRIEFING_PROMPT = `Generate my weekly briefing for Zamai Solutions. This is an important output — route through Scout then Gate for quality review.
+
+IMPORTANT: You will receive live web search results below. Use ONLY information from those search results. For every fact or headline, include the actual URL as a markdown link like [Title](https://...). Do NOT write "[link]" — use the real URLs from the search results.
+
+Topics to cover:
+1. Zambia business & economic developments
+2. Agriculture, food, and agritech in Zambia/Africa
+3. Government policy changes affecting business
 4. AI and technology trends relevant to consultancies
-5. Global developments that could impact Zambian businesses
+5. Regional/global news impacting Zambian businesses
 
-Structure it as a proper executive briefing with:
-- Top 3-5 headlines with analysis of what they mean for Zamai
-- Key data points and statistics
-- Opportunities or risks to watch
-- 2-3 recommended actions for this week
+Format as:
+## Executive Summary
+3-4 sentence overview of the week's most important developments.
 
-Cite all sources with links.`;
+## Key Headlines
+For each headline: what happened, source link, and what it means for Zamai.
+
+## Opportunities
+Specific opportunities Chris should act on, with reasoning.
+
+## Risks & Watch Items
+What to monitor this week.
+
+## Recommended Actions
+2-3 concrete things to do this week.
+
+## Sources
+Full list of all URLs referenced.
+
+Rules:
+- Every claim needs a source link from the search results
+- Currency in both K and USD
+- If search results don't cover a topic, say "No recent coverage found" — don't speculate
+- British English`;
 
 function EmptyState({ onSend, onBriefing }) {
   const starters = [
