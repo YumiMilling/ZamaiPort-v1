@@ -113,6 +113,7 @@ export async function executePipeline(pipeline, userMessage, conversationHistory
   let currentInput = userMessage;
   let finalOutput = '';
   let hasRevised = false;
+  let lastAgentMessages = null; // Store previous agent's messages for revision
 
   // Detect GitHub URLs and fetch repo context
   let githubContext = '';
@@ -206,23 +207,26 @@ export async function executePipeline(pipeline, userMessage, conversationHistory
         hasRevised = true;
         const prevAgentId = pipeline[i - 1];
         const prevAgent = AGENTS[prevAgentId];
-        if (prevAgent) {
+        if (prevAgent && lastAgentMessages) {
           onAgentStart?.(prevAgentId, i, pipeline.length + 1);
 
-          const revisionPrompt = `Gate reviewed your output and said REVISE. Here is Gate's feedback:\n\n${output}\n\nHere is your original output that was reviewed:\n\n${currentInput}\n\nPlease fix ALL the issues Gate identified. Use the actual source URLs from the search results. Do not use placeholder "[link]" text. Output the corrected version only.`;
+          const revisionPrompt = `Gate reviewed your output and said REVISE. Here is Gate's feedback:\n\n${output}\n\nHere is your original output that was reviewed:\n\n${currentInput}\n\nPlease fix ALL the issues Gate identified. Use the actual source URLs from the search results. Do not use placeholder "[link]" text. Output the corrected version only — no preamble.`;
 
           const revisedOutput = await callAPI(prevAgent.systemPrompt, [
-            ...messages.slice(0, -1),
+            ...lastAgentMessages,
+            { role: 'assistant', content: currentInput },
             { role: 'user', content: revisionPrompt },
           ], 2048, signal, model);
 
           finalOutput = revisedOutput;
-          currentInput = revisedOutput;
           onAgentComplete?.(prevAgentId, revisedOutput, i, pipeline.length + 1);
-          continue;
+          // Skip remaining pipeline — return the revised output directly
+          break;
         }
       }
 
+      // Store this agent's messages for potential Gate revision
+      lastAgentMessages = [...messages];
       finalOutput = output;
       currentInput = output;
       onAgentComplete?.(agentId, output, i, pipeline.length);

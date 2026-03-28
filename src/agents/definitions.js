@@ -1,5 +1,8 @@
 // Shared context injected into every agent's system prompt
+const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 const ZAMAI_CONTEXT = `
+TODAY'S DATE: ${today}. Always use this as your reference for "this week", "recent", "latest". We are in the year ${new Date().getFullYear()}.
+
 ABOUT CHRIS & ZAMAI:
 Chris is the founder of Zamai Solutions, a Zambia-based consultancy. His background is in the food business. He knows a bit about everything but nothing in depth — explain technical concepts clearly and practically, no jargon without context.
 
