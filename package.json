@@ -1,0 +1,17 @@
+{
+  "name": "zamaiport-catsp",
+  "version": "1.0.0",
+  "description": "ZAMAI Solutions portal for Zambia's Comprehensive Agriculture Transformation Support Program (CATSP)",
+  "private": true,
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo 'Static site — no build step required'"
+  },
+  "keywords": [
+    "zambia",
+    "agriculture",
+    "catsp",
+    "zamai"
+  ],
+  "license": "UNLICENSED"
+}
