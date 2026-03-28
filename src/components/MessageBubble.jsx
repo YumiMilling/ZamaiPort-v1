@@ -65,6 +65,31 @@ export default function MessageBubble({ message }) {
       a.download = 'zamai-output.doc';
       a.click();
       URL.revokeObjectURL(url);
+    } else if (format === 'html') {
+      const html = `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ZamaiPort Output</title>
+<style>
+  body { font-family: 'DM Sans', sans-serif; color: #1A1918; padding: 32px; max-width: 720px; margin: 0 auto; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+  th, td { border: 1px solid #D0CFCC; padding: 8px 12px; text-align: left; }
+  th { background: #0A4A4B; color: white; }
+  h1, h2, h3 { color: #073233; }
+  hr { border: none; border-top: 1px solid #D0CFCC; margin: 16px 0; }
+  code { background: #E8E7E4; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #E8E7E4; padding: 12px 16px; border-radius: 8px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  blockquote { border-left: 3px solid #14A0A3; padding-left: 12px; color: #6B6862; }
+</style></head>
+<body>${el.innerHTML}</body></html>`;
+
+      const blob = new Blob([html], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'zamai-output.html';
+      a.click();
+      URL.revokeObjectURL(url);
     }
   };
 
@@ -156,6 +181,16 @@ export default function MessageBubble({ message }) {
                 <line x1="16" y1="17" x2="8" y2="17" />
               </svg>
               Word
+            </button>
+            <button
+              onClick={() => handleExport('html')}
+              className="flex items-center gap-1 text-[10px] px-2 py-1 rounded bg-s3/50 hover:bg-s3 text-t3 hover:text-t1 transition-colors cursor-pointer"
+            >
+              <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+              HTML
             </button>
             <CopyButton text={message.content} />
           </div>

@@ -1,20 +1,48 @@
 const ALLOWED_IMAGES = ['image/png', 'image/jpeg', 'image/gif', 'image/webp'];
 const ALLOWED_DOCS = ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
-const MAX_IMAGE_SIZE = 4 * 1024 * 1024; // 4MB
-const MAX_DOC_SIZE = 10 * 1024 * 1024; // 10MB
-const MAX_IMAGE_DIM = 1568; // Claude's recommended max dimension
+
+// Text-based files — read directly as UTF-8
+const TEXT_EXTENSIONS = [
+  '.html', '.htm', '.css', '.js', '.jsx', '.ts', '.tsx',
+  '.json', '.xml', '.svg', '.csv', '.tsv',
+  '.md', '.txt', '.log', '.yml', '.yaml', '.toml',
+  '.py', '.rb', '.go', '.rs', '.java', '.c', '.cpp', '.h',
+  '.sh', '.bash', '.zsh',
+  '.sql', '.graphql', '.gql',
+  '.ini', '.cfg', '.conf',
+  '.env.example', '.gitignore', '.editorconfig',
+];
+
+const MAX_IMAGE_SIZE = 4 * 1024 * 1024;
+const MAX_DOC_SIZE = 10 * 1024 * 1024;
+const MAX_TEXT_SIZE = 1 * 1024 * 1024; // 1MB for text files
+const MAX_IMAGE_DIM = 1568;
+
+function getExtension(name) {
+  const dot = name.lastIndexOf('.');
+  return dot >= 0 ? name.slice(dot).toLowerCase() : '';
+}
+
+function isTextFile(file) {
+  if (TEXT_EXTENSIONS.includes(getExtension(file.name))) return true;
+  if (file.type.startsWith('text/')) return true;
+  return false;
+}
 
 export function validateFile(file) {
-  const allAllowed = [...ALLOWED_IMAGES, ...ALLOWED_DOCS];
-  if (!allAllowed.includes(file.type)) {
-    return { valid: false, error: `${file.name}: unsupported file type. Use PNG, JPG, GIF, WebP, PDF, or DOCX.` };
+  if (ALLOWED_IMAGES.includes(file.type)) {
+    if (file.size > MAX_IMAGE_SIZE) return { valid: false, error: `${file.name}: too large (max 4MB for images).` };
+    return { valid: true };
   }
-  const maxSize = ALLOWED_IMAGES.includes(file.type) ? MAX_IMAGE_SIZE : MAX_DOC_SIZE;
-  if (file.size > maxSize) {
-    const mb = (maxSize / 1024 / 1024).toFixed(0);
-    return { valid: false, error: `${file.name}: file too large (max ${mb}MB).` };
+  if (ALLOWED_DOCS.includes(file.type)) {
+    if (file.size > MAX_DOC_SIZE) return { valid: false, error: `${file.name}: too large (max 10MB).` };
+    return { valid: true };
   }
-  return { valid: true };
+  if (isTextFile(file)) {
+    if (file.size > MAX_TEXT_SIZE) return { valid: false, error: `${file.name}: too large (max 1MB for text files).` };
+    return { valid: true };
+  }
+  return { valid: false, error: `${file.name}: unsupported file type.` };
 }
 
 function resizeImage(dataUrl, mimeType) {
@@ -23,7 +51,6 @@ function resizeImage(dataUrl, mimeType) {
     img.onload = () => {
       const { width, height } = img;
       if (width <= MAX_IMAGE_DIM && height <= MAX_IMAGE_DIM) {
-        // No resize needed, strip the data URL prefix
         resolve(dataUrl.split(',')[1]);
         return;
       }
@@ -113,9 +140,27 @@ async function processDocx(file) {
   };
 }
 
+async function processTextFile(file) {
+  const text = await file.text();
+  const ext = getExtension(file.name).replace('.', '') || 'text';
+
+  return {
+    id: crypto.randomUUID(),
+    name: file.name,
+    fileType: 'document',
+    size: file.size,
+    preview: null,
+    contentBlock: {
+      type: 'text',
+      text: `[Uploaded File: ${file.name}]\n\n\`\`\`${ext}\n${text}\n\`\`\``,
+    },
+  };
+}
+
 export async function processFile(file) {
   if (ALLOWED_IMAGES.includes(file.type)) return processImage(file);
   if (file.type === 'application/pdf') return processPDF(file);
   if (file.type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') return processDocx(file);
+  if (isTextFile(file)) return processTextFile(file);
   throw new Error(`Unsupported file type: ${file.type}`);
 }

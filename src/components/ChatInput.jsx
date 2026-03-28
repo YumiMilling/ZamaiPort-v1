@@ -142,7 +142,7 @@ export default function ChatInput({ onSend, onStop, isLoading, queueLength }) {
             ref={fileInputRef}
             type="file"
             multiple
-            accept=".png,.jpg,.jpeg,.gif,.webp,.pdf,.docx"
+            accept=".png,.jpg,.jpeg,.gif,.webp,.pdf,.docx,.html,.htm,.css,.js,.jsx,.ts,.tsx,.json,.xml,.svg,.csv,.md,.txt,.log,.yml,.yaml,.toml,.py,.rb,.go,.rs,.java,.c,.cpp,.h,.sh,.sql"
             className="hidden"
             onChange={(e) => {
               if (e.target.files.length > 0) addFiles(Array.from(e.target.files));
