@@ -203,34 +203,32 @@ export async function executePipeline(pipeline, userMessage, conversationHistory
       const output = await callAPI(agent.systemPrompt, messages, 2048, signal, model);
 
       if (agentId === 'gate' && i > 0) {
-        const isRevise = /VERDICT:\s*REVISE/i.test(output);
+        // Gate is an internal quality check — NEVER show Gate's review to the user
+        const gateReview = output;
+        const reportBeforeGate = finalOutput; // This is the actual report from the previous agent
 
-        if (isRevise && !hasRevised && lastAgentMessages) {
-          // Gate says REVISE — send feedback to previous agent for one revision
+        // Check if Gate wants a revision (handles **REVISE**, REVISE, etc.)
+        const wantsRevise = /REVISE/i.test(gateReview) && !hasRevised;
+
+        if (wantsRevise && lastAgentMessages) {
           hasRevised = true;
           const prevAgentId = pipeline[i - 1];
           const prevAgent = AGENTS[prevAgentId];
           if (prevAgent) {
             onAgentStart?.(prevAgentId, i, pipeline.length + 1);
 
-            const revisionPrompt = `Gate reviewed your output and said REVISE. Here is Gate's feedback:\n\n${output}\n\nHere is your original output that was reviewed:\n\n${currentInput}\n\nPlease fix ALL the issues Gate identified. Use the actual source URLs from the search results. Do not use placeholder "[link]" text. Output the corrected version only — no preamble.`;
-
             const revisedOutput = await callAPI(prevAgent.systemPrompt, [
               ...lastAgentMessages,
-              { role: 'assistant', content: currentInput },
-              { role: 'user', content: revisionPrompt },
+              { role: 'assistant', content: reportBeforeGate },
+              { role: 'user', content: `Gate reviewed your output and said REVISE. Here is Gate's feedback:\n\n${gateReview}\n\nPlease fix ALL the issues Gate identified. Use the actual source URLs from the search results. Do not use placeholder "[link]" text. Output the corrected version only — no preamble.` },
             ], 2048, signal, model);
 
             finalOutput = revisedOutput;
             onAgentComplete?.(prevAgentId, revisedOutput, i, pipeline.length + 1);
-            break;
           }
         }
-
-        // Gate PASS or CONDITIONAL PASS — show the previous agent's output (the actual report), not Gate's review
-        onAgentComplete?.(agentId, output, i, pipeline.length);
-        // finalOutput stays as the previous agent's output
-        continue;
+        // Whether PASS or REVISE, finalOutput is the report (original or revised), never Gate's review
+        break;
       }
 
       // Store this agent's messages for potential Gate revision
