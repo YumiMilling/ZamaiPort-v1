@@ -81,7 +81,7 @@ async function sendEmail(to, subject, body) {
     Batoka, Zambia
   </p>
   <p style="margin: 0; font-size: 11px; font-style: italic; color: #C8842F;">
-    Solving What Matters.
+    AI is here. We choose to use it to create good.
   </p>
 </div>`;
 
