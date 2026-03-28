@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { AGENTS } from '../agents/definitions';
+import { sendEmail } from '../agents/google';
 
 export default function MessageBubble({ message }) {
   const isUser = message.role === 'user';
@@ -193,6 +194,7 @@ export default function MessageBubble({ message }) {
               HTML
             </button>
             <CopyButton text={message.content} />
+            <SendEmailButton content={message.content} />
           </div>
         )}
       </div>
@@ -226,5 +228,94 @@ function CopyButton({ text }) {
       )}
       {copied ? 'Copied' : 'Copy'}
     </button>
+  );
+}
+
+function SendEmailButton({ content }) {
+  const [showForm, setShowForm] = useState(false);
+  const [to, setTo] = useState('');
+  const [subject, setSubject] = useState('');
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+
+  const handleSend = async () => {
+    if (!to || !subject) return;
+    setSending(true);
+    try {
+      // Convert markdown content to simple HTML
+      const htmlBody = content
+        .replace(/^### (.*$)/gm, '<h3>$1</h3>')
+        .replace(/^## (.*$)/gm, '<h2>$1</h2>')
+        .replace(/^# (.*$)/gm, '<h1>$1</h1>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em>$1</em>')
+        .replace(/\n/g, '<br>');
+
+      await sendEmail(to, subject, htmlBody);
+      setSent(true);
+      setTimeout(() => { setSent(false); setShowForm(false); }, 2000);
+    } catch {
+      alert('Failed to send email. Check the console for details.');
+    } finally {
+      setSending(false);
+    }
+  };
+
+  if (sent) {
+    return (
+      <span className="flex items-center gap-1 text-[10px] px-2 py-1 rounded bg-green-500/15 text-green-600 font-medium">
+        <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12" /></svg>
+        Sent!
+      </span>
+    );
+  }
+
+  return (
+    <div className="relative">
+      <button
+        onClick={() => setShowForm(!showForm)}
+        className="flex items-center gap-1 text-[10px] px-2 py-1 rounded bg-s3/50 hover:bg-s3 text-t3 hover:text-t1 transition-colors cursor-pointer"
+      >
+        <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+          <polyline points="22,6 12,13 2,6" />
+        </svg>
+        Send Email
+      </button>
+      {showForm && (
+        <div className="absolute bottom-8 left-0 z-50 bg-s2 border border-s4/50 rounded-xl shadow-lg p-3 min-w-[280px]">
+          <p className="text-[10px] uppercase tracking-widest text-t4 mb-2">Send as email from chris@zamai.pro</p>
+          <input
+            type="email"
+            placeholder="To (email address)"
+            value={to}
+            onChange={(e) => setTo(e.target.value)}
+            className="w-full text-xs bg-s3 text-t1 rounded-lg px-3 py-2 mb-2 border border-s4/50 focus:border-eg-vivid focus:outline-none placeholder:text-t4"
+          />
+          <input
+            type="text"
+            placeholder="Subject"
+            value={subject}
+            onChange={(e) => setSubject(e.target.value)}
+            className="w-full text-xs bg-s3 text-t1 rounded-lg px-3 py-2 mb-2 border border-s4/50 focus:border-eg-vivid focus:outline-none placeholder:text-t4"
+          />
+          <div className="flex gap-2">
+            <button
+              onClick={handleSend}
+              disabled={!to || !subject || sending}
+              className="flex-1 text-xs py-1.5 rounded-lg bg-eg-mid hover:bg-eg-bright text-white font-medium disabled:opacity-30 cursor-pointer transition-colors"
+            >
+              {sending ? 'Sending...' : 'Send'}
+            </button>
+            <button
+              onClick={() => setShowForm(false)}
+              className="text-xs py-1.5 px-3 rounded-lg bg-s3 text-t3 hover:text-t1 cursor-pointer transition-colors"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
