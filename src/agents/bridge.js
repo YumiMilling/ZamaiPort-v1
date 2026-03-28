@@ -1,7 +1,7 @@
 import { AGENTS, BRIDGE_SYSTEM_PROMPT } from './definitions';
 import { detectGitHubRefs, fetchRepoContext } from './github';
 import { webSearch, generateSearchQueries, isBriefingRequest, generateBriefingQueries } from './search';
-import { detectEmailRequest, detectDriveRequest, fetchInbox, listDriveFiles } from './google';
+import { detectEmailRequest, detectDriveRequest, detectCalendarRequest, fetchInbox, listDriveFiles, fetchCalendar } from './google';
 
 const API_URL = '/.netlify/functions/chat';
 const MAX_RETRIES = 3;
@@ -141,6 +141,12 @@ export async function executePipeline(pipeline, userMessage, conversationHistory
       const files = await listDriveFiles();
       if (files) googleContext += (googleContext ? '\n\n' : '') + files;
     } catch { /* continue without drive context */ }
+  }
+  if (detectCalendarRequest(userMessage)) {
+    try {
+      const cal = await fetchCalendar(10);
+      if (cal) googleContext += (googleContext ? '\n\n' : '') + cal;
+    } catch { /* continue without calendar context */ }
   }
 
   // Web search for research-oriented agents (Scout, Lens)

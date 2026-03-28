@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { AGENTS } from '../agents/definitions';
-import { sendEmail, searchContacts } from '../agents/google';
+import { sendEmail, searchContacts, saveToDrive } from '../agents/google';
 
 export default function MessageBubble({ message }) {
   const isUser = message.role === 'user';
@@ -171,18 +171,7 @@ export default function MessageBubble({ message }) {
               </svg>
               PDF
             </button>
-            <button
-              onClick={() => handleExport('word')}
-              className="flex items-center gap-1 text-[10px] px-2 py-1 rounded bg-s3/50 hover:bg-s3 text-t3 hover:text-t1 transition-colors cursor-pointer"
-            >
-              <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="16" y1="13" x2="8" y2="13" />
-                <line x1="16" y1="17" x2="8" y2="17" />
-              </svg>
-              Word
-            </button>
+            <SaveToDocsButton content={message.content} />
             <button
               onClick={() => handleExport('html')}
               className="flex items-center gap-1 text-[10px] px-2 py-1 rounded bg-s3/50 hover:bg-s3 text-t3 hover:text-t1 transition-colors cursor-pointer"
@@ -364,5 +353,52 @@ function SendEmailButton({ content }) {
         </div>
       )}
     </div>
+  );
+}
+
+function SaveToDocsButton({ content }) {
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
+
+  const handleSave = async () => {
+    setSaving(true);
+    try {
+      const title = `ZamaiPort — ${new Date().toLocaleDateString('en-GB')}`;
+      const htmlContent = content
+        .replace(/^### (.*$)/gm, '<h3>$1</h3>')
+        .replace(/^## (.*$)/gm, '<h2>$1</h2>')
+        .replace(/^# (.*$)/gm, '<h1>$1</h1>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em>$1</em>')
+        .replace(/\n/g, '<br>');
+      const result = await saveToDrive(title, htmlContent);
+      setSaved(true);
+      if (result.webViewLink) window.open(result.webViewLink, '_blank');
+      setTimeout(() => setSaved(false), 3000);
+    } catch {
+      alert('Failed to save to Google Docs.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <button
+      onClick={handleSave}
+      disabled={saving}
+      className="flex items-center gap-1 text-[10px] px-2 py-1 rounded bg-s3/50 hover:bg-s3 text-t3 hover:text-t1 transition-colors cursor-pointer disabled:opacity-50"
+    >
+      {saved ? (
+        <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12" /></svg>
+      ) : (
+        <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+          <line x1="12" y1="18" x2="12" y2="12" />
+          <polyline points="9 15 12 12 15 15" />
+        </svg>
+      )}
+      {saving ? 'Saving...' : saved ? 'Saved!' : 'Google Docs'}
+    </button>
   );
 }

@@ -1,6 +1,8 @@
 const GMAIL_API = '/.netlify/functions/gmail';
 const DRIVE_API = '/.netlify/functions/gdrive';
 const CONTACTS_API = '/.netlify/functions/contacts';
+const CALENDAR_API = '/.netlify/functions/calendar';
+const SHEETS_API = '/.netlify/functions/sheets';
 
 // --- Gmail ---
 
@@ -121,4 +123,41 @@ export async function listAllContacts() {
   const data = await res.json();
   if (data.error) return [];
   return data.contacts || [];
+}
+
+// --- Calendar ---
+
+export async function fetchCalendar(maxResults = 10) {
+  const res = await fetch(CALENDAR_API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ maxResults }),
+  });
+  const data = await res.json();
+  if (data.error) return null;
+  if (!data.events?.length) return 'No upcoming events.';
+
+  const formatted = data.events.map((e) => {
+    const start = new Date(e.start).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    const attendees = e.attendees?.length ? ` · ${e.attendees.join(', ')}` : '';
+    const location = e.location ? ` · ${e.location}` : '';
+    return `- **${e.summary}** — ${start}${location}${attendees}`;
+  }).join('\n');
+
+  return `## Upcoming Events\n\n${formatted}`;
+}
+
+export function detectCalendarRequest(message) {
+  return /\b(calendar|schedule|events|meetings|agenda|what.s on|upcoming)\b/i.test(message);
+}
+
+// --- Sheets ---
+
+export async function readSheet(spreadsheetId, range) {
+  const res = await fetch(SHEETS_API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'read', spreadsheetId, range }),
+  });
+  return res.json();
 }

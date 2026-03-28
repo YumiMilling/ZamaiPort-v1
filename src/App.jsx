@@ -139,7 +139,7 @@ function EmptyState({ onSend, onBriefing }) {
       </p>
 
       {/* Quick actions */}
-      <div className="grid grid-cols-3 gap-2 w-full mb-4">
+      <div className="grid grid-cols-2 gap-2 w-full mb-4">
         <button onClick={onBriefing} className="p-3 rounded-xl bg-eg-mid/10 border border-eg-vivid/20 hover:border-eg-vivid/50 transition-colors group cursor-pointer text-left">
           <p className="text-lg mb-1">📊</p>
           <p className="text-xs text-t1 font-semibold group-hover:text-eg-vivid transition-colors">Weekly Briefing</p>
@@ -149,6 +149,11 @@ function EmptyState({ onSend, onBriefing }) {
           <p className="text-lg mb-1">📧</p>
           <p className="text-xs text-t1 font-semibold group-hover:text-eg-vivid transition-colors">Check Email</p>
           <p className="text-[10px] text-t4">Inbox summary</p>
+        </button>
+        <button onClick={() => onSend("What's on my calendar this week?")} className="p-3 rounded-xl bg-eg-mid/10 border border-eg-vivid/20 hover:border-eg-vivid/50 transition-colors group cursor-pointer text-left">
+          <p className="text-lg mb-1">📅</p>
+          <p className="text-xs text-t1 font-semibold group-hover:text-eg-vivid transition-colors">Calendar</p>
+          <p className="text-[10px] text-t4">Upcoming events</p>
         </button>
         <button onClick={() => onSend('Show my recent Google Drive files')} className="p-3 rounded-xl bg-eg-mid/10 border border-eg-vivid/20 hover:border-eg-vivid/50 transition-colors group cursor-pointer text-left">
           <p className="text-lg mb-1">📁</p>
