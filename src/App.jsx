@@ -9,13 +9,24 @@ import { useChat } from './hooks/useChat';
 function App() {
   const { messages, isLoading, activeAgent, pipelineStatus, sendMessage, clearChat } = useChat();
   const scrollRef = useRef(null);
+  const lastMsgRef = useRef(null);
+  const prevMsgCount = useRef(0);
 
-  // Auto-scroll on new messages
+  // Scroll to the start of the new message so user can read from the top
   useEffect(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+    const count = messages.length;
+    if (count > prevMsgCount.current && lastMsgRef.current && scrollRef.current) {
+      const isUserMsg = messages[count - 1]?.role === 'user';
+      if (isUserMsg) {
+        // For user messages, scroll to bottom so they see their own message
+        scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+      } else {
+        // For assistant messages, scroll to the top of the response
+        lastMsgRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
-  }, [messages, pipelineStatus]);
+    prevMsgCount.current = count;
+  }, [messages]);
 
   return (
     <div className="flex h-screen bg-base">
@@ -47,7 +58,9 @@ function App() {
           ) : (
             <div className="max-w-3xl mx-auto">
               {messages.map((msg, i) => (
-                <MessageBubble key={i} message={msg} />
+                <div key={i} ref={i === messages.length - 1 ? lastMsgRef : null}>
+                  <MessageBubble message={msg} />
+                </div>
               ))}
               {isLoading && pipelineStatus && (
                 <PipelineBadge

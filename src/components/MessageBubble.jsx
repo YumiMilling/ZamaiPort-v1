@@ -1,10 +1,74 @@
+import { useRef } from 'react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { AGENTS } from '../agents/definitions';
 
 export default function MessageBubble({ message }) {
   const isUser = message.role === 'user';
+  const contentRef = useRef(null);
+
+  const handleExport = async (format) => {
+    const el = contentRef.current;
+    if (!el) return;
+
+    if (format === 'pdf') {
+      const html2pdf = (await import('html2pdf.js')).default;
+      const wrapper = document.createElement('div');
+      wrapper.innerHTML = el.innerHTML;
+      wrapper.style.cssText = 'font-family: "DM Sans", sans-serif; color: #1A1918; padding: 32px; max-width: 700px;';
+
+      // Style tables for PDF
+      wrapper.querySelectorAll('table').forEach((t) => {
+        t.style.cssText = 'border-collapse: collapse; width: 100%; margin: 12px 0;';
+      });
+      wrapper.querySelectorAll('th, td').forEach((c) => {
+        c.style.cssText = 'border: 1px solid #D0CFCC; padding: 8px 12px; text-align: left;';
+      });
+      wrapper.querySelectorAll('th').forEach((h) => {
+        h.style.cssText += 'background: #0A4A4B; color: white; font-weight: 600;';
+      });
+      wrapper.querySelectorAll('h1, h2, h3').forEach((h) => {
+        h.style.cssText = 'color: #073233; margin-top: 16px;';
+      });
+
+      html2pdf()
+        .set({
+          margin: [12, 12],
+          filename: 'zamai-output.pdf',
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 2 },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        })
+        .from(wrapper)
+        .save();
+    } else if (format === 'word') {
+      const html = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:w="urn:schemas-microsoft-com:office:word"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head><meta charset="utf-8">
+        <style>
+          body { font-family: Calibri, sans-serif; color: #1A1918; padding: 24px; }
+          table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+          th, td { border: 1px solid #D0CFCC; padding: 8px 12px; }
+          th { background: #0A4A4B; color: white; }
+          h1, h2, h3 { color: #073233; }
+          hr { border: none; border-top: 1px solid #D0CFCC; margin: 16px 0; }
+        </style></head>
+        <body>${el.innerHTML}</body></html>`;
+
+      const blob = new Blob([html], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'zamai-output.doc';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+  };
 
   return (
-    <div className={`flex ${isUser ? 'justify-end' : 'justify-start'} mb-4`}>
+    <div className={`flex ${isUser ? 'justify-end' : 'justify-start'} mb-4 msg-appear`}>
       <div
         className={`max-w-[75%] rounded-2xl px-4 py-3 ${
           isUser
@@ -34,9 +98,45 @@ export default function MessageBubble({ message }) {
         )}
 
         {/* Message content */}
-        <div className="text-sm leading-relaxed whitespace-pre-wrap break-words">
-          {message.content}
+        <div ref={contentRef} className="text-sm leading-relaxed break-words zamai-prose">
+          {isUser ? (
+            <span className="whitespace-pre-wrap">{message.content}</span>
+          ) : (
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+              {message.content}
+            </ReactMarkdown>
+          )}
         </div>
+
+        {/* Export buttons */}
+        {!isUser && !message.isError && message.content && (
+          <div className="flex items-center gap-2 mt-3 pt-2 border-t border-s4/20">
+            <button
+              onClick={() => handleExport('pdf')}
+              className="flex items-center gap-1 text-[10px] px-2 py-1 rounded bg-s3/50 hover:bg-s3 text-t3 hover:text-t1 transition-colors cursor-pointer"
+            >
+              <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="12" y1="18" x2="12" y2="12" />
+                <polyline points="9 15 12 18 15 15" />
+              </svg>
+              PDF
+            </button>
+            <button
+              onClick={() => handleExport('word')}
+              className="flex items-center gap-1 text-[10px] px-2 py-1 rounded bg-s3/50 hover:bg-s3 text-t3 hover:text-t1 transition-colors cursor-pointer"
+            >
+              <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+              Word
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
