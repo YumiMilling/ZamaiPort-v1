@@ -138,19 +138,24 @@ function EmptyState({ onSend, onBriefing }) {
         Your six agents, one orchestrator. Ask anything — Bridge will route it.
       </p>
 
-      {/* Weekly Briefing CTA */}
-      <button
-        onClick={onBriefing}
-        className="w-full mb-4 p-4 rounded-xl bg-eg-mid/10 border border-eg-vivid/20 hover:border-eg-vivid/50 transition-colors group cursor-pointer text-left"
-      >
-        <div className="flex items-center gap-3">
-          <span className="text-2xl">📊</span>
-          <div>
-            <p className="text-sm text-t1 font-semibold group-hover:text-eg-vivid transition-colors">Weekly Briefing</p>
-            <p className="text-[11px] text-t4">Zambia news, market trends, and opportunities — with live sources</p>
-          </div>
-        </div>
-      </button>
+      {/* Quick actions */}
+      <div className="grid grid-cols-3 gap-2 w-full mb-4">
+        <button onClick={onBriefing} className="p-3 rounded-xl bg-eg-mid/10 border border-eg-vivid/20 hover:border-eg-vivid/50 transition-colors group cursor-pointer text-left">
+          <p className="text-lg mb-1">📊</p>
+          <p className="text-xs text-t1 font-semibold group-hover:text-eg-vivid transition-colors">Weekly Briefing</p>
+          <p className="text-[10px] text-t4">News & opportunities</p>
+        </button>
+        <button onClick={() => onSend('Check my inbox and summarise the most important emails')} className="p-3 rounded-xl bg-eg-mid/10 border border-eg-vivid/20 hover:border-eg-vivid/50 transition-colors group cursor-pointer text-left">
+          <p className="text-lg mb-1">📧</p>
+          <p className="text-xs text-t1 font-semibold group-hover:text-eg-vivid transition-colors">Check Email</p>
+          <p className="text-[10px] text-t4">Inbox summary</p>
+        </button>
+        <button onClick={() => onSend('Show my recent Google Drive files')} className="p-3 rounded-xl bg-eg-mid/10 border border-eg-vivid/20 hover:border-eg-vivid/50 transition-colors group cursor-pointer text-left">
+          <p className="text-lg mb-1">📁</p>
+          <p className="text-xs text-t1 font-semibold group-hover:text-eg-vivid transition-colors">Drive Files</p>
+          <p className="text-[10px] text-t4">Recent documents</p>
+        </button>
+      </div>
 
       <div className="grid grid-cols-2 gap-2 w-full">
         {starters.map((s) => (

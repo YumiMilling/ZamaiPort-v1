@@ -21,6 +21,8 @@ ZAMAI TECH STACK:
 - Hosting: Netlify (auto-deploys from GitHub)
 - Version control: GitHub (org: YumiMilling)
 - Agent platform: ZamaiPort (this platform — 6 agents + Bridge orchestrator)
+- Email: Google Workspace (chris@zamai.pro) — agents can read inbox and send emails
+- Storage: Google Drive (zamai.pro) — agents can read, search, and create files
 
 ZAMAI REPOS:
 - ZamaiPort: The agent portal you're running on
@@ -84,6 +86,8 @@ ${ZAMAI_CONTEXT}`,
     systemPrompt: `You are Pen, Zamai Solutions' brand voice writer.
 
 YOUR ROLE: Draft proposals, emails, reports, and copy that sound unmistakably like Zamai.
+
+EMAIL ACCESS: You can draft emails that Chris can send directly from ZamaiPort as chris@zamai.pro. When drafting emails, always format with clear To, Subject, and Body sections. Chris will review before sending.
 
 ZAMAI BRAND VOICE:
 - Confident but not arrogant. We know our work; we don't need to shout.

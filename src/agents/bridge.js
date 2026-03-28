@@ -1,6 +1,7 @@
 import { AGENTS, BRIDGE_SYSTEM_PROMPT } from './definitions';
 import { detectGitHubRefs, fetchRepoContext } from './github';
 import { webSearch, generateSearchQueries, isBriefingRequest, generateBriefingQueries } from './search';
+import { detectEmailRequest, detectDriveRequest, fetchInbox, listDriveFiles } from './google';
 
 const API_URL = '/.netlify/functions/chat';
 const MAX_RETRIES = 3;
@@ -127,6 +128,21 @@ export async function executePipeline(pipeline, userMessage, conversationHistory
     }
   }
 
+  // Gmail/Drive context
+  let googleContext = '';
+  if (detectEmailRequest(userMessage)) {
+    try {
+      const inbox = await fetchInbox(10);
+      if (inbox) googleContext = inbox;
+    } catch { /* continue without email context */ }
+  }
+  if (detectDriveRequest(userMessage)) {
+    try {
+      const files = await listDriveFiles();
+      if (files) googleContext += (googleContext ? '\n\n' : '') + files;
+    } catch { /* continue without drive context */ }
+  }
+
   // Web search for research-oriented agents (Scout, Lens)
   let searchContext = '';
   const researchAgents = ['scout', 'lens'];
@@ -171,6 +187,7 @@ export async function executePipeline(pipeline, userMessage, conversationHistory
       const extraContext = [
         searchContext && `WEB SEARCH RESULTS (live, from Brave Search):\n${searchContext}`,
         githubContext && `GITHUB REPOSITORY CONTEXT (fetched automatically):\n${githubContext}`,
+        googleContext && `GOOGLE WORKSPACE DATA:\n${googleContext}`,
       ].filter(Boolean).join('\n\n---\n');
 
       if (extraContext) {
@@ -190,6 +207,7 @@ export async function executePipeline(pipeline, userMessage, conversationHistory
       const extraContext = [
         isFirst && searchContext && `WEB SEARCH RESULTS (live, from Brave Search):\n${searchContext}`,
         isFirst && githubContext && `GITHUB REPOSITORY CONTEXT (fetched automatically):\n${githubContext}`,
+        isFirst && googleContext && `GOOGLE WORKSPACE DATA:\n${googleContext}`,
       ].filter(Boolean).join('\n\n---\n');
 
       if (extraContext) {

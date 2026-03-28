@@ -1,0 +1,96 @@
+const GMAIL_API = '/.netlify/functions/gmail';
+const DRIVE_API = '/.netlify/functions/gdrive';
+
+// --- Gmail ---
+
+export async function fetchInbox(maxResults = 10, query = '') {
+  const res = await fetch(GMAIL_API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'list', maxResults, query }),
+  });
+  const data = await res.json();
+  if (data.error) return null;
+
+  if (!data.emails?.length) return 'No emails found.';
+
+  const formatted = data.emails.map((e, i) => {
+    const status = e.unread ? '📩' : '📧';
+    return `${status} **${e.subject || '(no subject)'}**\n   From: ${e.from}\n   ${e.snippet}\n   _${e.date}_`;
+  }).join('\n\n');
+
+  return `## Inbox (${data.emails.length} recent emails)\n\n${formatted}`;
+}
+
+export async function sendEmail(to, subject, body) {
+  const res = await fetch(GMAIL_API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'send', to, subject, body }),
+  });
+  return res.json();
+}
+
+// --- Drive ---
+
+export async function listDriveFiles(query = '') {
+  const res = await fetch(DRIVE_API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'list', query }),
+  });
+  const data = await res.json();
+  if (data.error) return null;
+
+  if (!data.files?.length) return 'No files found in Drive.';
+
+  const formatted = data.files.map((f) => {
+    const icon = f.mimeType?.includes('folder') ? '📁' : '📄';
+    const date = new Date(f.modifiedTime).toLocaleDateString('en-GB');
+    return `${icon} **${f.name}** — ${date}\n   [Open](${f.webViewLink})`;
+  }).join('\n\n');
+
+  return `## Google Drive Files\n\n${formatted}`;
+}
+
+export async function readDriveFile(fileId) {
+  const res = await fetch(DRIVE_API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'read', fileId }),
+  });
+  const data = await res.json();
+  if (data.error) return null;
+
+  return `## File: ${data.name}\n\n${data.content}`;
+}
+
+export async function saveToDrive(name, content) {
+  const res = await fetch(DRIVE_API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'create', name, content, mimeType: 'text/html' }),
+  });
+  return res.json();
+}
+
+// --- Detection ---
+
+export function detectEmailRequest(message) {
+  return /\b(check|read|show|summarise|summarize|inbox|email|mail)\b.*\b(inbox|email|mail|messages)\b/i.test(message)
+    || /\b(inbox|unread)\b/i.test(message);
+}
+
+export function detectSendEmail(message) {
+  return /\b(send|email|mail)\b.*\b(to|this)\b/i.test(message)
+    && /\b(send|draft|compose)\b/i.test(message);
+}
+
+export function detectDriveRequest(message) {
+  return /\b(drive|files|documents|docs|sheets|folder)\b/i.test(message)
+    && /\b(list|show|find|search|open|read|check|what)\b/i.test(message);
+}
+
+export function detectSaveToDrive(message) {
+  return /\b(save|store|upload|put)\b.*\b(drive|docs|document)\b/i.test(message);
+}
