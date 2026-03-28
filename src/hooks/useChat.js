@@ -54,6 +54,9 @@ export function useChat() {
     abortRef.current = controller;
 
     try {
+      // Show routing status
+      setPipelineStatus({ pipeline: [], reasoning: 'Analysing your request...', current: 0, agentOutputs: {} });
+
       const routing = await routeMessage(text, controller.signal, model);
       if (controller.signal.aborted) return;
 

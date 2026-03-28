@@ -148,12 +148,26 @@ function AuthenticatedApp() {
                   <MessageBubble message={msg} />
                 </div>
               ))}
-              {isLoading && pipelineStatus && (
+              {isLoading && pipelineStatus && pipelineStatus.pipeline.length > 0 && (
                 <PipelineBadge
                   pipeline={pipelineStatus.pipeline}
                   current={pipelineStatus.current}
                   reasoning={pipelineStatus.reasoning}
                 />
+              )}
+              {isLoading && pipelineStatus && pipelineStatus.pipeline.length === 0 && (
+                <div className="mb-4 msg-appear">
+                  <div className="bg-s2 rounded-2xl border border-s4/30 px-4 py-3 max-w-[90%] sm:max-w-[75%]">
+                    <div className="flex items-center gap-2">
+                      <div className="flex gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-eg-vivid animate-bounce" style={{ animationDelay: '0ms' }} />
+                        <span className="w-1.5 h-1.5 rounded-full bg-eg-vivid animate-bounce" style={{ animationDelay: '150ms' }} />
+                        <span className="w-1.5 h-1.5 rounded-full bg-eg-vivid animate-bounce" style={{ animationDelay: '300ms' }} />
+                      </div>
+                      <span className="text-xs text-t3">{pipelineStatus.reasoning}</span>
+                    </div>
+                  </div>
+                </div>
               )}
             </div>
           )}
