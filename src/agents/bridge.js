@@ -1,5 +1,6 @@
 import { AGENTS, BRIDGE_SYSTEM_PROMPT } from './definitions';
 import { detectGitHubRefs, fetchRepoContext } from './github';
+import { webSearch, generateSearchQueries } from './search';
 
 const API_URL = '/.netlify/functions/chat';
 const MAX_RETRIES = 3;
@@ -124,6 +125,21 @@ export async function executePipeline(pipeline, userMessage, conversationHistory
     }
   }
 
+  // Web search for research-oriented agents (Scout, Lens)
+  let searchContext = '';
+  const researchAgents = ['scout', 'lens'];
+  if (pipeline.some((id) => researchAgents.includes(id))) {
+    try {
+      const queries = generateSearchQueries(userMessage);
+      if (queries.length > 0) {
+        const results = await Promise.all(queries.map((q) => webSearch(q)));
+        searchContext = results.filter(Boolean).join('\n\n');
+      }
+    } catch {
+      // Continue without search results
+    }
+  }
+
   for (let i = 0; i < pipeline.length; i++) {
     if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
 
@@ -147,14 +163,16 @@ export async function executePipeline(pipeline, userMessage, conversationHistory
       // First agent with file attachments — use content array
       let blocks = [...contentBlocks];
 
-      if (githubContext) {
-        // Find the text block and append GitHub context
+      // Append extra context to the text block
+      const extraContext = [
+        searchContext && `WEB SEARCH RESULTS (live, from Brave Search):\n${searchContext}`,
+        githubContext && `GITHUB REPOSITORY CONTEXT (fetched automatically):\n${githubContext}`,
+      ].filter(Boolean).join('\n\n---\n');
+
+      if (extraContext) {
         const textIdx = blocks.findIndex((b) => b.type === 'text');
         if (textIdx >= 0) {
-          blocks[textIdx] = {
-            type: 'text',
-            text: `${blocks[textIdx].text}\n\n---\nGITHUB REPOSITORY CONTEXT (fetched automatically):\n${githubContext}`,
-          };
+          blocks[textIdx] = { type: 'text', text: `${blocks[textIdx].text}\n\n---\n${extraContext}` };
         }
       }
 
@@ -165,8 +183,13 @@ export async function executePipeline(pipeline, userMessage, conversationHistory
         prompt = `PREVIOUS AGENT OUTPUT:\n${currentInput}\n\nORIGINAL REQUEST:\n${userMessage}\n\nRefine, review, or build on the previous agent's output based on your role.`;
       }
 
-      if (isFirst && githubContext) {
-        prompt = `${prompt}\n\n---\nGITHUB REPOSITORY CONTEXT (fetched automatically):\n${githubContext}`;
+      const extraContext = [
+        isFirst && searchContext && `WEB SEARCH RESULTS (live, from Brave Search):\n${searchContext}`,
+        isFirst && githubContext && `GITHUB REPOSITORY CONTEXT (fetched automatically):\n${githubContext}`,
+      ].filter(Boolean).join('\n\n---\n');
+
+      if (extraContext) {
+        prompt = `${prompt}\n\n---\n${extraContext}`;
       }
 
       messages.push({ role: 'user', content: prompt });
