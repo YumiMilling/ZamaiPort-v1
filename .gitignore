@@ -1,19 +1,11 @@
-# Dependencies
 node_modules/
-
-# Environment variables
+dist/
 .env
 .env.local
 .env.production
-
-# OS files
+.netlify/
 .DS_Store
 Thumbs.db
-
-# Netlify
-.netlify/
-
-# Editor
 .vscode/
 .idea/
 *.swp

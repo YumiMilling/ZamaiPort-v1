@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  /* Zamai Evergreen */
+  --color-eg: #073233;
+  --color-eg-mid: #0A4A4B;
+  --color-eg-bright: #0F7274;
+  --color-eg-vivid: #14A0A3;
+  --color-eg-glow: #19C8CC;
+
+  /* Zamai Copper */
+  --color-cu: #8F5A22;
+  --color-cu-mid: #A86B2A;
+  --color-cu-light: #C8842F;
+  --color-cu-glow: #E8AE68;
+
+  /* Surfaces */
+  --color-base: #0C0B0A;
+  --color-s1: #141312;
+  --color-s2: #1C1B19;
+  --color-s3: #242320;
+  --color-s4: #2E2D29;
+
+  /* Text */
+  --color-t1: #F2EDE6;
+  --color-t2: #C4BFB7;
+  --color-t3: #8A857D;
+  --color-t4: #5A5652;
+
+  /* Fonts */
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+body {
+  @apply bg-base text-t2 font-body antialiased;
+  margin: 0;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-s1); }
+::-webkit-scrollbar-thumb { background: var(--color-s4); border-radius: 3px; }
+
+/* Agent colors */
+.agent-scout { --agent: var(--color-eg-vivid); }
+.agent-pen { --agent: var(--color-cu-glow); }
+.agent-forge { --agent: #A78BFA; }
+.agent-helm { --agent: #60A5FA; }
+.agent-lens { --agent: #34D399; }
+.agent-gate { --agent: #F472B6; }
+.agent-bridge { --agent: var(--color-eg-glow); }

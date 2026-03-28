@@ -1,0 +1,97 @@
+import { useRef, useEffect } from 'react';
+import Sidebar from './components/Sidebar';
+import MessageBubble from './components/MessageBubble';
+import PipelineBadge from './components/PipelineBadge';
+import ChatInput from './components/ChatInput';
+import { useChat } from './hooks/useChat';
+
+function App() {
+  const { messages, isLoading, activeAgent, pipelineStatus, sendMessage, clearChat } = useChat();
+  const scrollRef = useRef(null);
+
+  // Auto-scroll on new messages
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+    }
+  }, [messages, pipelineStatus]);
+
+  return (
+    <div className="flex h-screen bg-base">
+      <Sidebar activeAgent={activeAgent} onNewChat={clearChat} />
+
+      {/* Main chat area */}
+      <main className="flex-1 flex flex-col min-w-0">
+        {/* Header */}
+        <header className="flex items-center justify-between px-6 py-3 border-b border-s4/50 bg-s1/80 backdrop-blur-sm">
+          <div>
+            <h2 className="font-display text-sm font-semibold text-t1">Bridge</h2>
+            <p className="text-[11px] text-t4">Routes your request to the right agent(s)</p>
+          </div>
+          {isLoading && activeAgent && (
+            <div className="flex items-center gap-2 text-xs text-t3">
+              <div className="w-1.5 h-1.5 rounded-full animate-pulse bg-eg-vivid" />
+              Processing...
+            </div>
+          )}
+        </header>
+
+        {/* Messages */}
+        <div ref={scrollRef} className="flex-1 overflow-y-auto px-6 py-6">
+          {messages.length === 0 ? (
+            <EmptyState onSend={sendMessage} />
+          ) : (
+            <div className="max-w-3xl mx-auto">
+              {messages.map((msg, i) => (
+                <MessageBubble key={i} message={msg} />
+              ))}
+              {isLoading && pipelineStatus && (
+                <PipelineBadge
+                  pipeline={pipelineStatus.pipeline}
+                  current={pipelineStatus.current}
+                  reasoning={pipelineStatus.reasoning}
+                />
+              )}
+            </div>
+          )}
+        </div>
+
+        <ChatInput onSend={sendMessage} isLoading={isLoading} />
+      </main>
+    </div>
+  );
+}
+
+function EmptyState({ onSend }) {
+  const starters = [
+    { label: 'Research a topic', text: 'Research the current state of digital agriculture in Zambia', agent: 'Scout' },
+    { label: 'Draft an email', text: 'Draft a professional email introducing Zamai Solutions to a potential partner', agent: 'Pen' },
+    { label: 'Plan a project', text: 'Create a project plan for launching ZamaiPort internally', agent: 'Helm' },
+    { label: 'Review code', text: 'Review this React component for performance issues', agent: 'Forge' },
+  ];
+
+  return (
+    <div className="flex flex-col items-center justify-center h-full max-w-lg mx-auto text-center">
+      <h2 className="font-display text-2xl font-bold text-t1 mb-2">
+        Zamai<span className="text-eg-vivid">Port</span>
+      </h2>
+      <p className="text-sm text-t3 mb-8">
+        Six agents. One orchestrator. Ask anything — Bridge will route it.
+      </p>
+      <div className="grid grid-cols-2 gap-2 w-full">
+        {starters.map((s) => (
+          <button
+            key={s.label}
+            onClick={() => onSend(s.text)}
+            className="text-left p-3 rounded-xl bg-s2 border border-s4/30 hover:border-eg-vivid/40 transition-colors group cursor-pointer"
+          >
+            <p className="text-xs text-t1 font-medium group-hover:text-eg-vivid transition-colors">{s.label}</p>
+            <p className="text-[11px] text-t4 mt-0.5">{s.agent}</p>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default App;
