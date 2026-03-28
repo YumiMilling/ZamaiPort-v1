@@ -30,7 +30,11 @@ async function gmailFetch(path, options = {}) {
       ...options.headers,
     },
   });
-  return res.json();
+  const data = await res.json();
+  if (data.error) {
+    throw new Error(data.error.message || JSON.stringify(data.error));
+  }
+  return data;
 }
 
 async function listEmails(maxResults = 10, query = '') {
@@ -102,7 +106,7 @@ exports.handler = async function (event) {
         return { statusCode: 400, headers, body: JSON.stringify({ error: 'to, subject, and body are required' }) };
       }
       const result = await sendEmail(to, subject, emailBody);
-      return { statusCode: 200, headers, body: JSON.stringify({ success: true, messageId: result.id }) };
+      return { statusCode: 200, headers, body: JSON.stringify({ success: true, messageId: result.id, threadId: result.threadId, labelIds: result.labelIds }) };
     }
 
     // Default: list emails
