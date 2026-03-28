@@ -77,8 +77,11 @@ async function sendEmail(to, subject, body) {
     <a href="mailto:chris@zamai.pro" style="color: #14A0A3; text-decoration: none;">chris@zamai.pro</a><br>
     <a href="https://zamai.pro" style="color: #14A0A3; text-decoration: none;">zamai.pro</a>
   </p>
-  <p style="margin: 12px 0 0; font-size: 10px; color: #9A968F;">
-    Agriculture · Technology · Consultancy — Lusaka, Zambia
+  <p style="margin: 12px 0 4px; font-size: 10px; color: #9A968F;">
+    Batoka, Zambia
+  </p>
+  <p style="margin: 0; font-size: 11px; font-style: italic; color: #C8842F;">
+    Solving What Matters.
   </p>
 </div>`;
 
